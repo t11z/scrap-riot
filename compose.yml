@@ -20,6 +20,7 @@
 #   ROOMS=40        how many rooms there may be at a time
 #   PEOPLE=200      how many people may be connected
 #   VERSION=latest  which release, such as 0.1.0
+#   IMPRINT_NAME and so on    who runs this server, see HOSTING.md
 services:
   scrap-riot:
     image: ghcr.io/t11z/scrap-riot:${VERSION:-latest}
@@ -30,6 +31,13 @@ services:
     environment:
       ROOMS: ${ROOMS:-40}
       PEOPLE: ${PEOPLE:-200}
+      IMPRINT_NAME: ${IMPRINT_NAME:-}
+      IMPRINT_ADDRESS: ${IMPRINT_ADDRESS:-}
+      IMPRINT_EMAIL: ${IMPRINT_EMAIL:-}
+      IMPRINT_CONTACT: ${IMPRINT_CONTACT:-}
+      IMPRINT_MORE: ${IMPRINT_MORE:-}
+      IMPRINT_PRIVACY_DE: ${IMPRINT_PRIVACY_DE:-}
+      IMPRINT_PRIVACY_EN: ${IMPRINT_PRIVACY_EN:-}
     # It keeps nothing: no accounts, no names, no matches.
     read_only: true
     tmpfs:

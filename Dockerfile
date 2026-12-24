@@ -3,8 +3,7 @@
 # Scrap Riot in one image: a web server that hands out the browser version, and
 # beside it the game's own server, which runs the matches people play together.
 #
-#   docker compose up -d        builds it the first time and starts it, see
-#                               compose.yml
+#   docker compose up -d --build    builds it and starts it, see compose.yml
 #
 # Building fetches some 150 MB of Godot. Tried on amd64 and arm64.
 
@@ -42,7 +41,7 @@ FROM debian:trixie-slim
 # In /data the web server keeps its certificates, if it has a name to get them for.
 RUN useradd --uid 10001 --no-create-home riot && install -d -o riot -g riot /data
 COPY --from=caddy /caddy /usr/local/bin/caddy
-COPY docker/Caddyfile /etc/caddy/Caddyfile
+COPY docker/Caddyfile docker/imprint.html /etc/caddy/
 COPY --chmod=755 docker/start.sh docker/health.sh /usr/local/bin/
 COPY --from=server /out/server /srv/server
 COPY --from=build /out/web /srv/web

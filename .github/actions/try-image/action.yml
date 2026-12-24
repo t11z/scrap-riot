@@ -59,6 +59,28 @@ runs:
         docker run --rm --network host yard godot --headless --path game --script res://tests/line_test.gd -- --server=ws://localhost:8080/ws 2>&1 | tee line.log
         grep -q '^RESULT: OK' line.log
 
+    - name: Does it say who runs it, once somebody is named?
+      # In a second copy, so that the first keeps what it has written down.
+      shell: bash
+      run: |
+        status() { curl -s -o imprint.html -w '%{http_code}' "$@"; }
+        expect() { [[ $1 == "$2" ]] || { echo "$3: $1 instead of $2"; exit 1; }; }
+        expect "$(status http://localhost:8080/imprint)" 404 'the page, with nobody named'
+        expect "$(status -I http://localhost:8080/imprint)" 204 'the question for it, with nobody named'
+
+        export PORT=8081 IMPRINT_NAME='Erika <Mustermann>' IMPRINT_ADDRESS='Musterweg 1|12345 Musterstadt' IMPRINT_EMAIL=hallo@example.org
+        export IMPRINT_CONTACT='+49 (0) 123 456' IMPRINT_MORE='Also for https://example.org/game.' IMPRINT_PRIVACY_DE='Der Server steht im Keller.|Da ist es kalt.'
+        docker compose -p named up -d --wait --wait-timeout 60
+        expect "$(status -I http://localhost:8081/imprint)" 200 'the question for it'
+        expect "$(status http://localhost:8081/imprint)" 200 'the page'
+        docker compose -p named down
+        cat imprint.html
+        for part in 'Erika &lt;Mustermann&gt;<br>Musterweg 1<br>12345 Musterstadt' 'href="mailto:hallo@example.org"' 'href="tel:+49123456"' \
+          '<a href="https://example.org/game">https://example.org/game</a>.' '<p>Der Server steht im Keller.</p><p>Da ist es kalt.</p>'; do
+          grep -qF -- "$part" imprint.html || { echo "missing: $part"; exit 1; }
+        done
+        ! grep -F '{{' imprint.html
+
     - name: Would it start under a name of its own?
       shell: bash
       run: |

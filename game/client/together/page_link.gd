@@ -77,5 +77,17 @@ static func has_server() -> bool:
 	return str(_run("return window.scrapRiotTogether === true ? 'yes' : 'no';")) == "yes"
 
 
+## The page that says who runs this server and what it keeps of its visitors,
+## or "" if there is none (docker/imprint.html).
+static func imprint() -> String:
+	var page: Variant = _run("return window.scrapRiotImprint || '';")
+	return page if page is String else ""
+
+
+## Opens a page beside the game.
+static func open(page: String) -> void:
+	_run("window.open(%s, '_blank');" % JSON.stringify(page))
+
+
 static func reload() -> void:
 	_run("location.reload();")
