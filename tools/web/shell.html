@@ -410,7 +410,9 @@ const FILES = /*@FILES@*/ null;
 			imprint: 'Impressum & Datenschutz',
 		},
 	};
-	const SAYS = WORDS[(navigator.language || '').slice(0, 2).toLowerCase()] || WORDS.en;
+	const ASKED = (new URLSearchParams(location.search).get('lang') || navigator.language || '').slice(0, 2).toLowerCase();
+	const SAYS = WORDS[ASKED] || WORDS.en;
+	document.documentElement.lang = WORDS[ASKED] ? ASKED : 'en';
 
 	// --- The bar ---
 	//
@@ -574,6 +576,7 @@ const FILES = /*@FILES@*/ null;
 		if (answer.status === 200) {
 			const link = document.getElementById('imprint');
 			window.scrapRiotImprint = link.href;
+			link.search = `lang=${document.documentElement.lang}`;
 			link.textContent = SAYS.imprint;
 			link.hidden = false;
 		}
