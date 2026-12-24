@@ -1,0 +1,48 @@
+name: Bug
+description: Something is broken, looks wrong or does not start
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us! Deutsch ist auch willkommen.
+
+        Everybody can read this. Please leave out names, addresses and anything else about yourself or your children.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you do, what happened, and what should have happened? A picture often says it best. You can drag one in here.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How were you playing?
+      options:
+        - Against the computer
+        - Together with others
+        - The tutorial
+        - It did not even start
+        - I host the game
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and computer
+      placeholder: Firefox 146 on a Windows laptop
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It is in the first line behind "Licences" on the title. If you host the game, the tag of the image is fine as well.
+      placeholder: 0.1.0
+  - type: textarea
+    id: said
+    attributes:
+      label: What did it say?
+      description: If you know how, add the lines from the browser's console (F12), or those of `docker compose logs`.
+      render: text

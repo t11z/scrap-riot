@@ -1,8 +1,8 @@
 # Tries out an image that was just built: what the web server hands out, a
 # match in a browser, a match over the line, and a name of its own. The image
 # has to be there as ghcr.io/t11z/scrap-riot:latest, which is what compose.yml
-# starts. Used by the workflow "Image" here, and by the one that builds the
-# image with sound (see "Releases" in docs/DEVELOPMENT.md).
+# starts. Used by the workflow "Image" here, and by the one that publishes the
+# image (see "Releases" in docs/DEVELOPMENT.md).
 name: Try the image
 description: Starts the image with the one command everybody uses, and plays a match against it
 

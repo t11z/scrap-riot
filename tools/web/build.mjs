@@ -27,8 +27,8 @@
 //   music/NAME.HASH.ogg        the music (game/assets/music). The page fetches
 //                              it when the title is up (tools/web/music.js,
 //                              which goes into the page)
-//                              Without the sounds, which not everybody may have
-//                              (tools/sounds.mjs), both folders stay empty
+//                              Without the sounds, which are not in the
+//                              repository, both folders stay empty
 //   icon.HASH.png              the icon in the browser's tab, and a larger one
 //   touch-icon.HASH.png        for home screens (game/tools/make_icon.gd)
 //
@@ -265,7 +265,7 @@ function main() {
 	const size = (list_of) => `${(list_of.reduce((sum, f) => sum + f.bytes, 0) / 1e6).toFixed(1)} MB`;
 	console.log(`engine ${size(files[0].parts)}, game ${size(files[1].parts)} in ${files[1].parts.length} parts, ${pictures.length} pictures ${size(pictures)}, together ${size([{ bytes }])}; ${music.length} pieces of music ${size(music)}, ${voice.length} spoken lines ${size(voice)}`);
 	if (!existsSync(join(ROOT, 'game', 'assets', 'audio'))) {
-		console.log('no sounds here, so this version keeps quiet. Who may have them: node tools/sounds.mjs');
+		console.log('no sounds here, so this version keeps quiet: see assets/README.md');
 	}
 	const count = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).length;
 	console.log(`${relative(ROOT, OUT) || OUT}: ${count(OUT)} files, page ${(statSync(join(OUT, 'index.html')).size / 1e3).toFixed(0)} KB`);

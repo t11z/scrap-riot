@@ -1,0 +1,52 @@
+name: Balance
+description: Something is unfair, too strong, too weak, too hard or simply dull
+labels: [balance]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nothing helps the game more than somebody who has really played it. Deutsch ist auch willkommen.
+  - type: textarea
+    id: what
+    attributes:
+      label: What bothered you?
+      placeholder: In every match for three, whoever sits at the top gets two scrap presses before anybody else has one.
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Which riot?
+      options:
+        - Little riot
+        - Big riot
+        - Both
+        - I don't know
+    validations:
+      required: true
+  - type: dropdown
+    id: against
+    attributes:
+      label: Against whom?
+      multiple: true
+      options:
+        - Crumb Thief (easy)
+        - Bin Bandit (medium)
+        - Riot King (hard)
+        - Other people
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often did it happen?
+      options:
+        - Once
+        - Several times
+        - In every match
+  - type: input
+    id: age
+    attributes:
+      label: Roughly how old was whoever played?
+      description: Only if you like. The game is made for ten to twelve, so this helps us.
+      placeholder: 11

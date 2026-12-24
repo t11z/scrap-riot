@@ -5,13 +5,17 @@ build/
 .DS_Store
 .claude/worktrees/
 
-# The sounds, which must not be handed out one by one, and the raw material:
-# see assets/README.md and tools/sounds.mjs.
+# There are no sounds in here yet, and the raw material stays outside: see
+# assets/README.md.
 /game/assets/audio
 /game/assets/music
 /game/assets/voice
-/assets/elevenlabs
-/assets/meshy
+/assets/*
+!/assets/README.md
+!/assets/pictures
+
+# Settings of a server, such as the address of whoever runs it.
+.env
 
 # Made from the language file on import.
 *.translation

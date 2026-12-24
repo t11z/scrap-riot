@@ -2,13 +2,13 @@
 //
 //   node tools/audio/build_music.mjs
 //
-// Reads assets/elevenlabs/music.json and writes game/assets/music: one Ogg
+// Reads assets/sound/music.json and writes game/assets/music: one Ogg
 // Vorbis file for every part the music plays in the game (title, calm, wild)
 // and pieces.json, which says where each of them goes round.
 //
 // A piece mostly keeps exact time from its first note on, so its loop is a
 // number of whole bars of four beats:
-//   take     the recording, below assets/elevenlabs
+//   take     the recording, below assets/sound
 //   start    seconds into the recording at which its first bar begins
 //   bpm      beats a minute
 //   bars     after so many bars it starts over. Best where a phrase ends
@@ -34,15 +34,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SOURCES = join(ROOT, 'assets', 'elevenlabs');
+const SOURCES = join(ROOT, 'assets', 'sound');
 const OUT = join(ROOT, 'game', 'assets', 'music');
 const RATE = 48000;
 // Seconds of its own beginning that a file has behind its last bar.
 const OVERLAP = 0.1;
 // What sounded before the jump is gone this many seconds around it.
 const BLEND = 0.012;
-// Vorbis quality 3 comes to about 112 kbit/s. The terms of the music service
-// allow no more than 128.
+// Vorbis quality 3 comes to about 112 kbit/s.
 const QUALITY = '3';
 
 function stop(message) {

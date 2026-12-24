@@ -1,6 +1,6 @@
 """Cut the game's sounds out of the generated takes.
 
-Reads assets/elevenlabs/sounds.json and writes game/assets/audio/*.ogg:
+Reads assets/sound/sounds.json and writes game/assets/audio/*.ogg:
 each sound is one piece of one take, trimmed to its onset, faded, brought to
 the loudness of its class and stored as mono Ogg Vorbis. Loops are folded so
 that their end runs into their start. Jingles are played with single hits, each
@@ -22,7 +22,7 @@ import tempfile
 import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCES = os.path.join(ROOT, "assets", "elevenlabs")
+SOURCES = os.path.join(ROOT, "assets", "sound")
 OUT = os.path.join(ROOT, "game", "assets", "audio")
 RATE = 44100
 PEAK_CEILING = 10 ** (-1.0 / 20.0)

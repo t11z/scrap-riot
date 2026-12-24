@@ -1,6 +1,5 @@
-# Builds the image from this repository and plays a match against it. It has no
-# sounds, because they are not in here (see assets/README.md), and it is not
-# published: the image everybody downloads is built where the sounds are.
+# Builds the image and plays a match against it. It is not published from here,
+# see "Releases" in docs/DEVELOPMENT.md.
 name: Image
 
 on:
@@ -15,6 +14,9 @@ on:
       - 'tools/assets/**'
       - 'tools/audio/**'
       - 'tools/ground/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/dependabot.yml'
+      - '*release-please*.json'
   workflow_dispatch:
 
 permissions:

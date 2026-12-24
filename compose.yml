@@ -10,8 +10,7 @@
 #   docker compose down    stops it
 #   docker compose pull && docker compose up -d    brings the newest release
 #   docker compose up -d --build    builds it from the source beside this file
-#                                   instead: for those who change the game. It
-#                                   has no sound then, see assets/README.md
+#                                   instead: for those who change the game
 #
 # For a server on the internet, with a name and https, see compose.https.yml.
 #

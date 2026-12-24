@@ -1,6 +1,6 @@
 """Cut what the coach says out of the recordings.
 
-Reads assets/elevenlabs/voice.json. It names the recordings of each language
+Reads assets/sound/voice.json. It names the recordings of each language
 and the texts that are spoken in each of them one after the other, as keys of
 game/i18n/strings.csv, with a long pause in between. Writes
 game/assets/voice/LANGUAGE/KEY.ogg and game/assets/voice/lines.json, which
@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SOURCES = os.path.join(ROOT, "assets", "elevenlabs")
+SOURCES = os.path.join(ROOT, "assets", "sound")
 RATE = 44100
 HOP = RATE // 100          # 10 ms
 QUIET_DB = -40.0           # below the loudest stretch: nobody speaks
