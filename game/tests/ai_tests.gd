@@ -125,7 +125,7 @@ func test_they_change_a_doctrine_that_has_lost_its_point() -> void:
 	check(count(w.events, SimWorld.EV_SLOT, 1) == 1, "one slot gets another doctrine")
 	check(said == ["SWITCH"], "and it says so")
 	for level in LEVELS:
-		for lang: String in ["de", "en"]:
+		for lang in GameSettings.LANGUAGES:
 			var t := TranslationServer.get_translation_object(lang)
 			var key := AiLevels.text(level, "SWITCH")
 			check(t != null and String(t.get_message(key)) != "", "%s in %s" % [key, lang])

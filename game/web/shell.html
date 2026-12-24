@@ -381,24 +381,29 @@ const FILES = /*@FILES@*/ null;
 	const mover = document.getElementById('mover');
 	const note = document.getElementById('note');
 	const notice = document.getElementById('notice');
-	const german = (navigator.language || '').toLowerCase().startsWith('de');
-	const SAYS = german ? {
-		fetching: (got, all) => `Schrott wird angeliefert: ${got} von ${all} MB`,
-		building: 'Der Hof wird aufgebaut',
-		failed: 'Das Spiel konnte nicht starten.',
-		lost: 'Die Verbindung ist abgerissen.',
-		lacks: 'Diesem Browser fehlt: ',
-		again: 'Nochmal versuchen',
-		imprint: 'Impressum & Datenschutz',
-	} : {
-		fetching: (got, all) => `Scrap is being delivered: ${got} of ${all} MB`,
-		building: 'Building the yard',
-		failed: 'The game could not start.',
-		lost: 'The connection was lost.',
-		lacks: 'This browser lacks: ',
-		again: 'Try again',
-		imprint: 'Imprint & privacy',
+	// The game's own texts are not here yet, so these few are in the page. One
+	// block for each language of the game.
+	const WORDS = {
+		en: {
+			fetching: (got, all) => `Scrap is being delivered: ${got} of ${all} MB`,
+			building: 'Building the yard',
+			failed: 'The game could not start.',
+			lost: 'The connection was lost.',
+			lacks: 'This browser lacks: ',
+			again: 'Try again',
+			imprint: 'Imprint & privacy',
+		},
+		de: {
+			fetching: (got, all) => `Schrott wird angeliefert: ${got} von ${all} MB`,
+			building: 'Der Hof wird aufgebaut',
+			failed: 'Das Spiel konnte nicht starten.',
+			lost: 'Die Verbindung ist abgerissen.',
+			lacks: 'Diesem Browser fehlt: ',
+			again: 'Nochmal versuchen',
+			imprint: 'Impressum & Datenschutz',
+		},
 	};
+	const SAYS = WORDS[(navigator.language || '').slice(0, 2).toLowerCase()] || WORDS.en;
 
 	// --- The bar ---
 	//
