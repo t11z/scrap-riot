@@ -1,0 +1,452 @@
+{
+	"figures/colour": {
+		"kind": "colour",
+		"width": 4096,
+		"height": 2048
+	},
+	"ground/earth": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 1636
+	},
+	"ground/grass": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 1636
+	},
+	"ground/pieces": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2108
+	},
+	"ground/pieces_light": {
+		"kind": "pair",
+		"width": 2048,
+		"height": 2108
+	},
+	"ground/sand": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 1636
+	},
+	"ground/slabs": {
+		"kind": "colour",
+		"width": 2560,
+		"height": 2044
+	},
+	"ground/soil": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 1636
+	},
+	"models/b_dish_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_dish_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_dish_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_fort_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_fort_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_fort_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_garage_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_garage_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_garage_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_hq_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_hq_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_hq_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_market_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_market_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_market_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_press_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_press_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_press_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/b_workshop_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_workshop_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/b_workshop_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/barricade_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/boards_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/boards_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/boards_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/buggy_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/car_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/car_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/car_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/cart_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/catapult_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/crane_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/cubes_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/cubes_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/cubes_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/drone_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/drums_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/drums_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/drums_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/flag_cloth_color": {
+		"kind": "colour",
+		"width": 512,
+		"height": 384
+	},
+	"models/flag_pole_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/flag_pole_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/flag_pole_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/fridge_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/fridge_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/fridge_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/gate_post_color": {
+		"kind": "colour",
+		"width": 512,
+		"height": 512
+	},
+	"models/gate_post_normal": {
+		"kind": "slope",
+		"width": 512,
+		"height": 512
+	},
+	"models/gate_post_orm": {
+		"kind": "parts",
+		"width": 256,
+		"height": 256
+	},
+	"models/heap_a_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/heap_a_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/heap_a_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/heap_b_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/heap_b_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/heap_b_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/jammer_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/pillar_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/pillar_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/pillar_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/press_yard_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/press_yard_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/press_yard_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/tire_pile_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/tire_pile_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/tire_pile_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/toaster_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/tower_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_car_color": {
+		"kind": "colour",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/wall_car_normal": {
+		"kind": "slope",
+		"width": 2048,
+		"height": 2048
+	},
+	"models/wall_car_orm": {
+		"kind": "parts",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_cubes_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_cubes_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_cubes_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/wall_drums_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_drums_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_drums_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/wall_fridges_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_fridges_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_fridges_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	},
+	"models/wall_tires_color": {
+		"kind": "colour",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_tires_normal": {
+		"kind": "slope",
+		"width": 1024,
+		"height": 1024
+	},
+	"models/wall_tires_orm": {
+		"kind": "parts",
+		"width": 512,
+		"height": 512
+	}
+}

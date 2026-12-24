@@ -1,0 +1,7 @@
+# Only what the image is built from (see Dockerfile).
+*
+!docker
+!game
+!assets/pictures
+!tools/web
+game/.godot

@@ -1,0 +1,21 @@
+# Scrap Riot on the internet, under a name of its own. The name has to lead to
+# this computer, and its ports 80 and 443 have to be reachable. The web server
+# gets itself a certificate and renews it.
+#
+#   SITE=game.example.org docker compose -f compose.yml -f compose.https.yml up -d
+#
+# Behind a web server you already have, use compose.yml alone and let that one
+# pass everything on to port 8080, WebSockets included.
+services:
+  scrap-riot:
+    ports: !override
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE: ${SITE:?name the address of the game, such as SITE=game.example.org}
+    volumes:
+      - certificates:/data
+
+volumes:
+  certificates:

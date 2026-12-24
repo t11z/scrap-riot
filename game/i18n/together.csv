@@ -1,0 +1,115 @@
+keys,en,de
+TITLE_TOGETHER,Play together,Zusammen spielen
+DOOR_TITLE,Play together,Zusammen spielen
+DOOR_NAME,They call you,Du heißt
+DOOR_DICE,Another name,Anderer Name
+DOOR_NEW,New room,Neuer Raum
+DOOR_NEW_HINT,You get a code. Tell it to your friends!,Du bekommst einen Code. Verrate ihn deinen Freunden!
+DOOR_CODE,I have a code,Ich habe einen Code
+DOOR_KNOCKING,"Knock, knock ...","Klopf, klopf ..."
+DOOR_RELOAD,Load again,Neu laden
+DOOR_AGAIN,Try again,Noch mal versuchen
+NO_GONE,There is no room with this code.,Einen Raum mit diesem Code gibt es nicht.
+NO_ENDED,Your room has ended. Open a new one!,Euren Raum gibt es nicht mehr. Macht einen neuen auf!
+NO_FULL,This room is full.,Dieser Raum ist voll.
+NO_BUSY,The junkyard is packed. Try again in a moment!,Der Schrottplatz ist überfüllt. Versuch es gleich noch mal!
+NO_WAIT,That was often! Wait a minute.,Das war oft! Warte eine Minute.
+NO_KICKED,You were sent out of the room.,Du wurdest aus dem Raum geschickt.
+NO_MOVED,You are playing in another window now.,Du spielst jetzt in einem anderen Fenster.
+NO_VERSION,The game has been renewed. Load the page again!,Das Spiel wurde erneuert. Lade die Seite neu!
+NO_OFFLINE,Nobody answers. Is the server running?,Niemand antwortet. Läuft der Server?
+NO_LINE,"The line broke, and the room could not be found again.",Die Verbindung ist abgerissen und der Raum war nicht mehr zu finden.
+ROOM_CODE,Code,Code
+ROOM_HINT,"Tell your friends the code, or send them the link!",Verrate deinen Freunden den Code oder schick ihnen den Link!
+ROOM_HINT_HERE,Tell your friends the code! The link only works on this computer.,Verrate deinen Freunden den Code! Der Link geht nur auf diesem PC.
+ROOM_LINK,Copy link,Link kopieren
+ROOM_COPIED,Copied!,Kopiert!
+ROOM_START,Let's riot!,Krawall!
+ROOM_WAIT,%s starts the match.,%s startet die Partie.
+ROOM_LEAVE,Leave,Raum verlassen
+ROOM_SIT,Sit here,Hier hinsetzen
+ROOM_KICK,Send out,Rausschicken
+ROOM_TAKEN,Already taken,Schon vergeben
+ROOM_HERE,Is here!,Ist da!
+ROOM_GONE,Back in a moment ...,Gleich wieder da ...
+ROOM_AGAINST,against,gegen
+LINEUP_DUEL,Duel,Duell
+LINEUP_THREE,For three,Zu dritt
+LINEUP_FOUR,For four,Zu viert
+LINEUP_TEAMS,Teams,Im Team
+WAIT_YARD,Waiting for the others ...,Warte auf die anderen ...
+COUNT_GO,Riot!,Krawall!
+LINE_LOST,The line is gone. Trying again ...,Verbindung weg. Ich versuche es wieder ...
+LINE_SLOW,Waiting for the server ...,Warte auf den Server ...
+BANNER_JOINED,%s joins in!,%s macht mit!
+BANNER_LEFT,%s has left. The computer takes over.,%s ist gegangen. Der Computer übernimmt.
+BANNER_AWAY,%s is away. The computer takes over.,%s ist weg. Der Computer übernimmt.
+BANNER_BACK,%s is back!,%s ist wieder da!
+BANNER_OUT,You are out! Watch how it goes on.,"Du bist raus! Schau, wie es weitergeht."
+BANNER_GANG_OUT,%s is out!,%s ist raus!
+MENU_TITLE,Menu,Menü
+MENU_GOES_ON,The match goes on!,Die Partie läuft weiter!
+END_WIN_LIVES_TEAM,Time is up and your headquarters have more lives left.,Die Zeit ist um und eure Hauptquartiere haben mehr Leben übrig.
+END_WIN_TIME_TEAM,Time is up and your team holds more sectors.,Die Zeit ist um und ihr haltet mehr Sektoren.
+END_WIN_SUDDEN_TEAM,Your team took the lead in overtime.,Ihr seid in der Verlängerung in Führung gegangen.
+END_LOSE_HQ_TEAM,Your headquarters have fallen.,Eure Hauptquartiere sind gefallen.
+END_LOSE_LIVES_TEAM,Time is up and their headquarters have more lives left.,Die Zeit ist um und ihre Hauptquartiere haben mehr Leben übrig.
+END_ROOM,Back to the room,Zurück in den Raum
+CMD_MENU,Menu (Esc),Menü (Esc)
+CMD_EMOTE,Show how you feel (T),"Zeig, wie es dir geht (T)"
+EMOTE_0,Haha!,Haha!
+EMOTE_1,Great!,Stark!
+EMOTE_2,Grrr!,Grrr!
+EMOTE_3,Boohoo!,Buhuu!
+EMOTE_4,Nyah nyah!,Ätsch!
+EMOTE_5,Oh no!,Oh nein!
+EMOTE_6,Hello!,Hallo!
+EMOTE_7,Good game!,Gutes Spiel!
+NAME_A_0,Rust,Rost
+NAME_A_1,Tin,Blech
+NAME_A_2,Crumb,Krümel
+NAME_A_3,Rattle,Klapper
+NAME_A_4,Mud,Matsch
+NAME_A_5,Whiff,Müffel
+NAME_A_6,Can,Dosen
+NAME_A_7,Scrap,Schrott
+NAME_A_8,Turbo,Turbo
+NAME_A_9,Cookie,Keks
+NAME_A_10,Pizza,Pizza
+NAME_A_11,Sock,Socken
+NAME_A_12,Wobble,Wackel
+NAME_A_13,Scruff,Zottel
+NAME_A_14,Sniffle,Schnüffel
+NAME_A_15,Rumble,Knatter
+NAME_A_16,Grime,Schmutz
+NAME_A_17,Riot,Krawall
+NAME_A_18,Crackle,Knister
+NAME_A_19,Squeak,Quietsch
+NAME_A_20,Fluff,Flausch
+NAME_A_21,Splodge,Klecker
+NAME_A_22,Thunder,Donner
+NAME_A_23,Glitter,Glitzer
+NAME_B_0,nose,nase
+NAME_B_1,paw,pfote
+NAME_B_2,cheek,backe
+NAME_B_3,tooth,zahn
+NAME_B_4,sock,socke
+NAME_B_5,ear,ohr
+NAME_B_6,beard,bart
+NAME_B_7,claw,kralle
+NAME_B_8,snout,rüssel
+NAME_B_9,mitt,tatze
+NAME_B_10,noggin,birne
+NAME_B_11,grin,schnute
+NAME_B_12,curl,locke
+NAME_B_13,boot,stiefel
+NAME_B_14,cap,mütze
+NAME_B_15,lid,deckel
+NAME_B_16,bin,tonne
+NAME_B_17,bolt,schraube
+NAME_B_18,feather,feder
+NAME_B_19,crate,kiste
+NAME_B_20,biscuit,keks
+NAME_B_21,bump,beule
+NAME_B_22,button,knopf
+NAME_B_23,captain,kapitän

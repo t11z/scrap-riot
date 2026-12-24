@@ -1,0 +1,115 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Scrap Riot"
+config/description="Junkyard gangs fight over sectors. A self-hostable real-time tactics game for the browser."
+config/version="0.1.0"
+config/icon="res://assets/ui/icon.png"
+run/main_scene="res://client/main.tscn"
+run/main_scene.dedicated_server="res://server/server.tscn"
+run/flush_stdout_on_print.dedicated_server=true
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.13, 0.1, 0.08, 1)
+boot_splash/image="res://assets/ui/splash.png"
+boot_splash/fullsize=false
+boot_splash/show_image.web=false
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+timers/tooltip_delay_sec=0.12
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.de.translation", "res://i18n/together.en.translation", "res://i18n/together.de.translation")
+locale/translations.dedicated_server=PackedStringArray()
+locale/fallback="en"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+anti_aliasing/quality/msaa_3d=2
+shading/overrides/force_vertex_shading=true
+limits/opengl/max_renderable_lights=2
+limits/opengl/max_lights_per_object=2
+driver/depth_prepass/enable=false
+
+[shader_globals]
+
+yard_sun_dir={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
+yard_sun={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+yard_air_light={
+"type": "sampler3D",
+"value": ""
+}
+yard_air_way={
+"type": "sampler3D",
+"value": ""
+}
+yard_air_corner={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+yard_air_size={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+yard_around={
+"type": "samplerCube",
+"value": ""
+}
+yard_shade_tex={
+"type": "sampler2D",
+"value": ""
+}
+yard_shade_right={
+"type": "vec3",
+"value": Vector3(1, 0, 0)
+}
+yard_shade_up={
+"type": "vec3",
+"value": Vector3(0, 0, 1)
+}
+yard_shade_half={
+"type": "vec2",
+"value": Vector2(1, 1)
+}
+yard_shade_span={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+yard_fog_tex={
+"type": "sampler2D",
+"value": ""
+}
+yard_fog_scale={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
+yard_dust_tex={
+"type": "sampler2D",
+"value": ""
+}

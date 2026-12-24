@@ -1,0 +1,285 @@
+keys,en,de
+TITLE_TAGLINE,Grab the junkyard!,Schnapp dir den Schrottplatz!
+TITLE_PLAY,Play,Spielen
+TITLE_HOW,How to play,So geht's
+TITLE_NOTICES,Licences,Lizenzen
+BACK,Back,Zurück
+RIOT_SMALL,Little Riot,Kleiner Krawall
+RIOT_BIG,Big Riot,Großer Krawall
+LEVEL_TITLE,Who will you take on?,Wen forderst du heraus?
+GANG_YOURS,Your gang,Deine Bande
+GANG_RACCOON,Raccoons,Waschbären
+GANG_RACCOON_HINT,Always have a plan. Usually a crazy one.,Haben immer einen Plan. Meistens einen irren.
+GANG_CROW,Crows,Krähen
+GANG_CROW_HINT,Collect whatever glitters. Yours too.,"Sammeln alles, was glänzt. Auch deins."
+GANG_RAT,Rats,Ratten
+GANG_RAT_HINT,Can fix anything. Asking costs extra.,Reparieren alles. Fragen kostet extra.
+GANG_OPOSSUM,Opossums,Opossums
+GANG_OPOSSUM_HINT,Play dead. Worthy of an award.,Stellen sich tot. Und zwar filmreif.
+LEVEL_START,Start here!,Fang hier an!
+LEVEL_NEXT,Now this one!,Jetzt der!
+LEVEL_EASY,Easy,Leicht
+LEVEL_MEDIUM,Medium,Mittel
+LEVEL_HARD,Hard,Schwer
+LEVEL_EASY_NAME,Crumb Thief,Krümeldieb
+LEVEL_MEDIUM_NAME,Bin Bandit,Tonnenrocker
+LEVEL_HARD_NAME,Riot King,Krawallkönig
+LEVEL_EASY_HINT,Nicks flags nobody is watching\nand runs away.,"Klaut Flaggen, auf die keiner\naufpasst, und rennt weg."
+LEVEL_MEDIUM_HINT,Comes in waves. Hit back\nwhen he takes a break!,"Kommt in Wellen. Macht er\nPause, schlag zurück!"
+LEVEL_HARD_HINT,Builds what beats you\nand finds every gap.,"Baut, was dich schlägt,\nund findet jede Lücke."
+LEVEL_EASY_HELLO,Munch ...\nyour flags look yummy!,Mampf ...\ndeine Flaggen sehen lecker aus!
+LEVEL_MEDIUM_HELLO,Turn it up!\nTime to trash your yard!,Lauter!\nJetzt wird geschrottet!
+LEVEL_MEDIUM_BREAK,Break time!\nMy guitar needs tuning.,Kurze Pause!\nMeine Gitarre ist verstimmt.
+LEVEL_EASY_SWITCH,"Oops, all gone!\nI'll just try something else.","Huch, alles weg!\nDann probier ich eben was anderes."
+LEVEL_MEDIUM_SWITCH,"Aha, that's your game!\nHang on, I'm changing things around.","Aha, so spielst du!\nMoment, ich bau kurz um."
+LEVEL_HARD_SWITCH,I know that trick.\nNow here's mine.,Den Trick kenne ich.\nJetzt kommt meiner.
+LEVEL_HARD_HELLO,Bow down!\nThis junkyard is MINE!,Verbeug dich!\nDieser Schrottplatz gehört MIR!
+LEVEL_EASY_BEATEN,Ouch! My cookie!,Autsch! Mein Keks!
+LEVEL_MEDIUM_BEATEN,"Aw, man! You dented my bin!",Menno! Du hast meine Tonne verbeult!
+LEVEL_HARD_BEATEN,Outrageous! Who put a plunger on my head?,Unverschämt! Wer hat mir den Pümpel aufgesetzt?
+LEVEL_EASY_WINS,Hehe! All mine. With crumbs on top!,Hihi! Alles meins. Mit Krümeln drauf!
+LEVEL_MEDIUM_WINS,Encore! Encore!,Zugabe! Zugabe!
+LEVEL_HARD_WINS,Kneel! And fetch me some leftover pizza!,Knie nieder! Und bring mir Pizzareste!
+HUD_YOU,You,Du
+BUILDING_HQ,Headquarters,Hauptquartier
+BUILDING_PRESS,Scrap press,Schrottpresse
+BUILDING_GARAGE,Tuning garage,Tuning-Garage
+BUILDING_WORKSHOP,Tinker shed,Bastelbude
+BUILDING_DISH,Satellite dish,Satellitenschüssel
+BUILDING_FORT,Tyre fort,Reifenburg
+BUILDING_MARKET,Flea market,Flohmarkt
+BUILDING_CLOSED,Empty hut,Leere Hütte
+BUILDING_PRESS_MANY,Scrap presses,Schrottpressen
+BUILDING_GARAGE_MANY,Tuning garages,Tuning-Garagen
+BUILDING_WORKSHOP_MANY,Tinker sheds,Bastelbuden
+BUILDING_DISH_MANY,Satellite dishes,Satellitenschüsseln
+BUILDING_FORT_MANY,Tyre forts,Reifenburgen
+DOC_MASSE,Swarm,Masse
+DOC_MOBIL,Speed,Mobilität
+DOC_TECHNIK,Gadgets,Technik
+DOC_SICHT,Lookout,Sicht
+DOC_FESTUNG,Fort,Festung
+DOC_MASSE_HINT,Lots of little ones that swamp everybody.,"Viele Kleine, die alle überrennen."
+DOC_MOBIL_HINT,"Fast wheels: they strike, and off they go.",Flitzer auf Rädern: zuschlagen und wieder weg.
+DOC_TECHNIK_HINT,A few big machines that crack even thick tyres.,"Wenige große Maschinen, die auch dicke Reifen knacken."
+DOC_SICHT_HINT,Sees everybody first and hits from far away.,Sieht alle zuerst und trifft aus der Ferne.
+DOC_FESTUNG_HINT,Digs in and lets nobody through.,Verschanzt sich und lässt keinen durch.
+ABILITY_WAVE,Supply Wave,Nachschubwelle
+ABILITY_TURBO,Turbo,Turbo
+ABILITY_SHORT,Short Circuit,Kurzschluss
+ABILITY_MARK,Target Mark,Zielmarkierung
+ABILITY_MEND,Patch-Up,Flickschuster
+ABILITY_WAVE_HINT,Every troop you build comes double. It is always on.,"Jeder Trupp, den du baust, kommt doppelt. Läuft von selbst."
+ABILITY_TURBO_HINT,Everything on wheels races for %d seconds.,Alles auf Rädern rast %d Sekunden lang.
+ABILITY_SHORT_HINT,Machines and buildings around a spot conk out for %d seconds.,Maschinen und Bauten rund um eine Stelle fallen %d Sekunden aus.
+ABILITY_MARK_HINT,Shows you a whole sector for %d seconds.,Zeigt dir %d Sekunden lang einen ganzen Sektor.
+ABILITY_MEND_HINT,Everything in your sectors gets patched up. It is always on.,In deinen Sektoren wird alles geflickt. Läuft von selbst.
+UNIT_RABAUKEN,Rascals,Rabauken
+UNIT_BLECHKARREN,Tin Carts,Blechkarren
+UNIT_DOSENWERFER,Can Chuckers,Dosenwerfer
+UNIT_BUGGY,Buggy,Buggy
+UNIT_ROLLBRETT,Skateboard Pack,Rollbrett-Rudel
+UNIT_STOERSENDER,Jammer Van,Störsender-Wagen
+UNIT_MAGNETKRAN,Magnet Crane,Magnetkran
+UNIT_DROHNE,Scout Drone,Spähdrohne
+UNIT_KATAPULT,Washer Catapult,Waschmaschinen-Katapult
+UNIT_REIFENWALL,Tyre Wall,Reifenwall
+UNIT_TOASTERTURM,Toaster Tower,Toaster-Turm
+UNIT_ROLLBRETT_SHORT,Skateboards,Rollbretter
+UNIT_STOERSENDER_SHORT,Jammer,Störsender
+UNIT_KATAPULT_SHORT,Catapult,Katapult
+UNIT_RABAUKEN_HINT,Three with slingshots. They can take a lot.,Drei mit Zwillen. Die halten was aus.
+UNIT_BLECHKARREN_HINT,Two per build. Stones bounce off their tin. Cans stop them.,Zwei pro Bau. Steine prallen am Blech ab. Dosen bremsen sie.
+UNIT_DOSENWERFER_HINT,Two per build. They hit from afar and stop Tin Carts.,Zwei pro Bau. Treffen weit und bremsen Blechkarren.
+UNIT_BUGGY_HINT,Fast as lightning. Shoots nuts and bolts on the move.,Schnell wie der Blitz. Schießt im Fahren mit Muttern.
+UNIT_ROLLBRETT_HINT,Grabs flags twice as fast as anybody else.,Holt Flaggen doppelt so schnell wie alle anderen.
+UNIT_STOERSENDER_HINT,In its noise the others see and shoot only a short way.,In seinem Krach sehen und schießen die anderen nur kurz.
+UNIT_MAGNETKRAN_HINT,Takes two builds and room for two. Tears down towers and walls.,Braucht zwei Bauzeiten und Platz für zwei. Reißt Türme und Wälle ab.
+UNIT_DROHNE_HINT,Sees very far and flies over everything. Cannot fight or take flags.,Sieht sehr weit und fliegt über alles weg. Kann nicht kämpfen und keine Flaggen holen.
+UNIT_KATAPULT_HINT,"Hurls washing machines very far, but only at what somebody sees. Helpless up close.","Wirft Waschmaschinen sehr weit, aber nur auf das, was jemand sieht. Aus der Nähe hilflos."
+UNIT_REIFENWALL_HINT,Closes a gap at the edge of your sectors. Wheels do not get through.,Macht eine Lücke am Rand deiner Sektoren dicht. Räder kommen nicht durch.
+UNIT_TOASTERTURM_HINT,Shoots hot toast a long way. Stands only in your own sectors.,Schießt heißen Toast sehr weit. Steht nur in deinen Sektoren.
+CARD_STRONG,Strong against,Stark gegen
+CARD_HELPS,Helps against,Hilft gegen
+CARD_WEAK,Weak against,Schwach gegen
+HUD_NEEDS_1,Take a %s first.,Erobere zuerst eine %s.
+HUD_NEEDS_2,For that you also need the flea market or a second %s.,Dafür brauchst du noch den Flohmarkt oder eine zweite %s.
+HUD_NEEDS_3,For that you need the flea market and two %s.,Dafür brauchst du den Flohmarkt und zwei %s.
+HUD_CHANGING,Still moving in: %d seconds to go.,Der Umbau dauert noch %d Sekunden.
+HUD_WAITS,Ready again in %d seconds.,In %d Sekunden wieder bereit.
+HUD_SLOT_LATER,"Room for\none more later","Hier kommt\nspäter noch was hin"
+HUD_SLOT_EMPTY,Take one of these:,Erobere eins davon:
+HUD_SLOT_READY,Click here!,Hier klicken!
+HUD_SLOT_READY_HINT,Something new for your gang,Es gibt Neues für deine Bande
+HUD_SWAP,Click to swap it for something else.,"Klick drauf, wenn du tauschen willst."
+CHOOSE_FIRST,What will your gang go for?,Worauf setzt deine Bande?
+CHOOSE_SECOND,And what else?,Und worauf noch?
+CHOOSE_CHANGE,Swap it for what? Moving in takes %d seconds.,Wogegen tauschst du? Der Umbau dauert %d Sekunden.
+CHOOSE_HAVE,Already yours,Hast du schon
+CHOOSE_NEEDS,Take: %s,Erobere: %s
+CHOOSE_GOOD,Beats the others!,Gut gegen die anderen!
+CHOOSE_BAD,The others beat it!,Die anderen schlagen das!
+HUD_FULL,Full!,Voll!
+HUD_CLICK_TARGET,Click where they should go,"Klick dahin, wo sie hin sollen"
+HUD_CLICK_RALLY,Click where new troops should gather,"Klick dahin, wo neue Trupps sich sammeln"
+HUD_CLICK_PING,Click the place you want to point at,"Klick dahin, wohin du zeigen willst"
+HUD_CLICK_TOWER,Click where the tower should stand,"Klick dahin, wo der Turm stehen soll"
+HUD_CLICK_WALL,Click the gap you want to close,"Klick auf die Lücke, die du dichtmachen willst"
+HUD_CLICK_SHORT,Click where the power should go out,"Klick dahin, wo der Strom ausfallen soll"
+HUD_CLICK_MARK,Click the sector you want to see,"Klick auf den Sektor, den du sehen willst"
+CMD_ATTACK_MOVE,Attack-move (Q),Angriffsmarsch (Q)
+CMD_STOP,Stop (X),Halt (X)
+CMD_RALLY,Rally point (R),Sammelpunkt (R)
+CMD_ALL,All troops (E),Alle Trupps (E)
+CMD_SCRAP,Take it down (Del),Abbauen (Entf)
+CMD_UNPLAN,Click to take it off the plan,Klick streicht es vom Plan
+CMD_PING,Point at a place (G),Auf einen Ort zeigen (G)
+CMD_PAUSE,Pause (Esc),Pause (Esc)
+CMD_HELP,How to play,So geht's
+CMD_SOUND,Effects on or off,Effekte an oder aus
+CMD_MUSIC,Music on or off (M),Musik an oder aus (M)
+VOLUME_EFFECTS,Effects,Effekte
+VOLUME_MUSIC,Music,Musik
+BANNER_CAPTURED,%s taken!,%s erobert!
+BANNER_LOST,%s lost!,%s verloren!
+BANNER_MARKET,Flea market taken: everything goes up a level!,Flohmarkt erobert: Alles steigt um eine Stufe!
+BANNER_MARKET_ALONE,Flea market taken: it makes your buildings stronger. Go and get one!,Flohmarkt erobert: Er macht deine Gebäude stärker. Hol dir eins!
+BANNER_UNDER_ATTACK,They are after your flag!,Sie wollen deine Flagge!
+BANNER_HQ_ALARM,Your headquarters is under attack!,Dein Hauptquartier wird angegriffen!
+BANNER_LIVES,Every headquarters has %d lives.,Jedes Hauptquartier hat %d Leben.
+BANNER_THROWN_OUT,Everybody out! Lives left: %d,Rauswurf! Noch %d Leben.
+BANNER_THROWN_OUT_OURS,Everybody out! Lives left for your headquarters: %d,Rauswurf! Dein Hauptquartier hat noch %d Leben.
+BANNER_THROWN_OUT_THEIRS,They kicked you out! Lives left for them: %d,Rausgeflogen! Ihr Hauptquartier hat noch %d Leben.
+BANNER_THROWN_OUT_PARTNER,Everybody out! Lives left for your partner: %d,Rauswurf! Dein Partner hat noch %d Leben.
+BANNER_SIEGE,A siege has begun!,Eine Belagerung beginnt!
+BANNER_SIEGE_OURS,"Under siege! Grab a sector, or it will cost you a life!","Belagert! Hol dir einen Sektor, sonst kostet es ein Leben!"
+BANNER_SIEGE_THEIRS,"A siege! Keep them locked in, and they lose a life.","Belagerung! Lass sie nicht raus, dann verlieren sie ein Leben."
+BANNER_SIEGE_PARTNER,Your partner is under siege! Help them out!,Dein Partner wird belagert! Hilf ihm raus!
+BANNER_SIEGE_LATE_OURS,%d seconds left! Get out and grab a flag!,Noch %d Sekunden! Raus da und hol dir eine Flagge!
+BANNER_SIEGE_LATE_THEIRS,%d seconds left! Don't let them out!,Noch %d Sekunden! Lass sie nicht raus!
+BANNER_SIEGE_LATE_PARTNER,%d seconds left! Get your partner out!,Noch %d Sekunden! Hol deinen Partner raus!
+BANNER_SIEGE_LATE,"%d seconds left, then a life is gone!","Noch %d Sekunden, dann ist ein Leben weg!"
+BANNER_BROKEN_OUT,They broke out!,Ausgebrochen!
+BANNER_BROKEN_OUT_OURS,You broke out! The siege is over.,Ausgebrochen! Die Belagerung ist vorbei.
+BANNER_BROKEN_OUT_THEIRS,They broke out!,Sie sind ausgebrochen!
+BANNER_BROKEN_OUT_PARTNER,Your partner broke out!,Dein Partner ist ausgebrochen!
+BANNER_SIEGE_LIFE,The siege costs a life! Lives left: %d,Die Belagerung kostet ein Leben! Noch %d Leben.
+BANNER_SIEGE_LIFE_OURS,The siege costs you a life! Lives left for your headquarters: %d,Die Belagerung kostet ein Leben! Dein Hauptquartier hat noch %d Leben.
+BANNER_SIEGE_LIFE_THEIRS,Your siege costs them a life! Lives left for them: %d,Deine Belagerung kostet sie ein Leben! Ihr Hauptquartier hat noch %d Leben.
+BANNER_SIEGE_LIFE_PARTNER,The siege costs your partner a life! Lives left for them: %d,Die Belagerung kostet deinen Partner ein Leben! Er hat noch %d Leben.
+BANNER_CUT,Supply line cut!,Versorgung gekappt!
+BANNER_ALONE,It does not count yet: grab the sectors in between!,"Zählt noch nicht: Hol dir die Sektoren dazwischen!"
+BANNER_LINKED,Linked up: now it counts!,Verbunden: Jetzt zählt er mit!
+BANNER_PICK_FIRST,Pick your troops first: click them or drag a box!,Erst Trupps auswählen: anklicken oder Kasten ziehen!
+BANNER_RIGHT_CLICK,Right click sends your troops off!,Rechtsklick schickt deine Trupps los!
+BANNER_NO_TROOPS,No troops left: new ones are on the way!,Keine Trupps mehr: Neue sind schon im Bau!
+BANNER_NEW,New: %s!,Neu: %s!
+BANNER_LEVEL_DOWN,%s: down a level.,%s: eine Stufe weniger.
+BANNER_LEVEL_GONE,%s is out of action! Take back a %s.,%s fällt aus! Hol dir wieder eine %s.
+BANNER_SLOT_THEIRS,They go for: %s!,Sie setzen auf: %s!
+BANNER_SITE_GROUND,Only in your own sectors that are linked up!,"Nur in deinen eigenen, verbundenen Sektoren!"
+BANNER_SITE_ROOM,Too tight here!,Hier ist es zu eng!
+BANNER_SITE_GATE,Only in a gap at the edge of your sectors!,Nur in eine Lücke am Rand deiner Sektoren!
+BANNER_SITE_FULL,That is enough on the plan for now!,Mehr passt gerade nicht auf den Plan!
+BANNER_SITE_LOST,%s called off: the spot is gone.,%s abgesagt: Der Platz ist weg.
+BANNER_MARKED,They are looking into your sector!,Sie schauen in deinen Sektor!
+BANNER_OUT,%s is out!,%s ist raus!
+BANNER_OUT_OURS,You are out!,Du bist raus!
+BENCH_ALONE,You are out. Watch who wins!,"Du bist raus. Schau zu, wer gewinnt!"
+BENCH_PARTNER,You are out. Your partner goes on!,Du bist raus. Dein Partner macht weiter!
+BENCH_FOLLOW,Follow the ruckus,Dem Krawall hinterher
+BANNER_LAST_MINUTE,One minute left!,Noch eine Minute!
+BANNER_LAST_TIE,One minute left! It is a tie.,Noch eine Minute! Gleichstand.
+BANNER_LAST_LIVES_AHEAD,One minute left! Your lives are ahead: hold your headquarters.,Noch eine Minute! Du hast mehr Leben: Halte dein Hauptquartier.
+BANNER_LAST_LIVES_BEHIND,One minute left! They have more lives: overrun their headquarters.,Noch eine Minute! Sie haben mehr Leben: Überrenne ihr Hauptquartier.
+BANNER_LAST_SECTORS_AHEAD,One minute left! Your sectors are ahead: hold them.,Noch eine Minute! Du hast mehr Sektoren: Halte sie.
+BANNER_LAST_SECTORS_BEHIND,One minute left! They have more sectors: take some.,Noch eine Minute! Sie haben mehr Sektoren: Hol dir welche.
+BANNER_OVERTIME,Overtime! Whoever takes the lead wins.,"Verlängerung! Wer in Führung geht, gewinnt."
+END_WIN,You win!,Gewonnen!
+END_LOSE,You lose!,Verloren!
+END_DRAW,It's a draw!,Unentschieden!
+END_WIN_HQ,You took the enemy headquarters.,Du hast das gegnerische Hauptquartier erobert.
+END_LOSE_HQ,Your headquarters has fallen.,Dein Hauptquartier ist gefallen.
+END_WIN_SIEGE,You laid siege to their headquarters until they gave up.,"Du hast ihr Hauptquartier belagert, bis sie aufgegeben haben."
+END_WIN_LAST,Everybody else is out!,Alle anderen sind raus!
+END_LOSE_SIEGE,They laid siege to your headquarters until nothing was left.,"Sie haben dein Hauptquartier belagert, bis nichts mehr ging."
+END_WIN_LIVES,Time is up and your headquarters has more lives left.,Die Zeit ist um und dein Hauptquartier hat mehr Leben übrig.
+END_LOSE_LIVES,Time is up and their headquarters has more lives left.,Die Zeit ist um und ihr Hauptquartier hat mehr Leben übrig.
+END_WIN_TIME,Time is up and you hold more sectors.,Die Zeit ist um und du hältst mehr Sektoren.
+END_LOSE_TIME,Time is up and the others hold more sectors.,Die Zeit ist um und die anderen halten mehr Sektoren.
+END_WIN_SUDDEN,You took the lead in overtime.,Du bist in der Verlängerung in Führung gegangen.
+END_LOSE_SUDDEN,The others took the lead in overtime.,Die anderen sind in der Verlängerung in Führung gegangen.
+END_DRAW_TEXT,Nobody got ahead. Rematch?,Keiner lag vorn. Revanche?
+END_WATCH,Gang %d wins!,Bande %d gewinnt!
+END_AGAIN,Play again,Nochmal
+END_KING,The junkyard has a new king: you!,Der Schrottplatz hat einen neuen König: dich!
+END_NEXT,Next: %s,Weiter: %s
+END_OTHER,Another opponent,Anderer Gegner
+END_MENU,Main menu,Hauptmenü
+STAT_TIME,Time,Zeit
+STAT_LIVES,Lives left,Leben übrig
+STAT_SECTORS,Sectors,Sektoren
+STAT_BUILT,Troops built,Trupps gebaut
+STAT_FLYING,Sent flying,Weggeschossen
+PAUSE_TITLE,Paused,Pause
+PAUSE_RESUME,Resume,Weiter
+PAUSE_RESTART,Start over,Neu starten
+PAUSE_HELP,How to play,So geht's
+PAUSE_LANG,Language: English,Sprache: Deutsch
+GRAPHICS_AUTO_HIGH,Graphics: automatic (high),Grafik: automatisch (hoch)
+GRAPHICS_AUTO_MEDIUM,Graphics: automatic (medium),Grafik: automatisch (mittel)
+GRAPHICS_AUTO_LOW,Graphics: automatic (low),Grafik: automatisch (niedrig)
+GRAPHICS_HIGH,Graphics: high,Grafik: hoch
+GRAPHICS_MEDIUM,Graphics: medium,Grafik: mittel
+GRAPHICS_LOW,Graphics: low,Grafik: niedrig
+SPEED_TITLE,Speed test,Leistungstest
+SPEED_STEP,"Speed test %d of %d, %s","Leistungstest %d von %d, %s"
+SPEED_RATE,pictures a second,Bilder je Sekunde
+SPEED_FLUID,runs smoothly,läuft flüssig
+SPEED_PLAYABLE,just playable,gerade spielbar
+SPEED_SLOW,stutters,ruckelt
+SPEED_PICKS,The game by itself takes “%s”.,Von selbst nimmt das Spiel „%s“.
+SPEED_LOAD,"%d troops in a brawl, %d × %d pixels","%d Trupps in einer Rauferei, %d × %d Bildpunkte"
+SPEED_CHIP,Graphics chip: %s,Grafikchip: %s
+PAUSE_FULL_ON,Full screen: on,Vollbild: an
+PAUSE_FULL_OFF,Full screen: off,Vollbild: aus
+PAUSE_MENU,Main menu,Hauptmenü
+HINT_FULLSCREEN,Full screen,Vollbild
+HELP_TITLE,How to play,So geht's
+HELP_GOAL_LIVES,"Overrun the enemy headquarters %d times. When the time runs out, whoever has more lives left wins. If they are equal, the sectors count.","Überrenne das gegnerische Hauptquartier %d-mal. Ist die Zeit um, gewinnt, wer mehr Leben übrig hat. Bei Gleichstand zählen die Sektoren."
+HELP_GOAL,Take the enemy headquarters. Or hold more sectors when the time runs out.,"Erobere das gegnerische Hauptquartier. Oder halte mehr Sektoren, wenn die Zeit abläuft."
+HELP_SIEGE,Only your headquarters left? After %d seconds that costs you a life,Nur noch das Hauptquartier übrig? Nach %d Sekunden kostet das ein Leben
+HELP_SELECT,Left click or drag a box: pick your troops,Linksklick oder Kasten ziehen: Trupps auswählen
+HELP_ORDER,Right click (touchpad: tap with two fingers): go there or attack,Rechtsklick (Touchpad: mit zwei Fingern tippen): hinlaufen oder angreifen
+HELP_FLAG,Right click a building: your troops grab its flag and the whole sector,Rechtsklick auf ein Gebäude: Deine Trupps holen sich Flagge und Sektor
+HELP_SUPPLY,A sector only counts while it is linked to your headquarters,"Ein Sektor zählt nur, solange er mit deinem Hauptquartier verbunden ist"
+HELP_CHOICE,"Every building has something new for you: take it, then choose it at the bottom left. Your gang can have two at a time.",Jedes Gebäude hat etwas Neues für dich: Erobere es und wähle es unten links aus. Zwei gehen gleichzeitig.
+HELP_CHOICE_ONE,"Every building has something new for you: take it, then choose it at the bottom left. You can swap it later.",Jedes Gebäude hat etwas Neues für dich: Erobere es und wähle es unten links aus. Tauschen geht auch später.
+HELP_LEVELS,"A second building of the same kind makes it stronger, and so does the flea market","Ein zweites Gebäude derselben Sorte macht es stärker, und der Flohmarkt auch"
+HELP_BUILD,Bottom left: choose what your headquarters builds. Towers and walls also need a place: click it.,"Unten links wählst du, was dein Hauptquartier baut. Türme und Wälle brauchen noch einen Platz: Klick ihn an."
+HELP_FOG,The dust hides the others wherever none of your troops and sectors look,"Der Staub versteckt die anderen, wo keiner deiner Trupps und Sektoren hinschaut"
+HELP_NEWS,New in the Big Riot,Neu im Großen Krawall
+HELP_MORE,"No more boards: the garage and the satellite dish are open. They have buggies, skateboards, jammers and drones.","Die Bretter sind weg: Garage und Satellitenschüssel sind offen. Dort gibt es Buggys, Rollbretter, Störsender und Drohnen."
+HELP_TWO,Two places instead of one: at the bottom left you choose two buildings that work for you at the same time.,"Zwei Plätze statt einem: Unten links wählst du zwei Gebäude aus, die gleichzeitig für dich arbeiten."
+HELP_CLOSED,Empty huts are boarded up. They count as a sector and that is all.,"Leere Hütten sind zugenagelt. Sie zählen als Sektor, mehr nicht."
+HELP_CAMERA,"Camera: push the mouse against the edge of the screen, or use W A S D. The mouse wheel or two fingers zoom. Space jumps to the alarm.","Kamera: Schieb die Maus an den Bildschirmrand oder nimm W A S D. Mausrad oder zwei Finger zoomen. Die Leertaste springt zum Alarm."
+HELP_MAP,"Small map: left click looks there, right click sends your troops there","Kleine Karte: Linksklick schaut hin, Rechtsklick schickt deine Trupps hin"
+HELP_KEYS,"Q attack-move   X stop   R rally point\nE all troops   %s special moves   Tab next build\nG point   F full screen   M music","Q Angriffsmarsch   X Halt   R Sammelpunkt\nE alle Trupps   %s Spezialkräfte   Tab Bauwahl\nG zeigen   F Vollbild   M Musik"
+HELP_OK,Let's go!,Los geht's!
+COACH_NAME,Granny Sprocket,Oma Schraube
+LESSON_TITLE,New here?,Neu hier?
+LESSON_HINT,Granny Sprocket shows you how it works.,"Oma Schraube zeigt dir, wie es geht."
+TUTOR_SKIP,Skip,Überspringen
+TUTOR_EDGE,Push the mouse over here!,Schieb die Maus hierhin!
+TUTOR_PICK,"Hello, I am Granny Sprocket! Hold the left mouse button and drag a box around your troops.","Hallo, ich bin Oma Schraube! Halte die linke Maustaste und zieh einen Kasten um deine Trupps."
+TUTOR_GO,"Off to the scrap press! Right click it. On a touchpad, tap with two fingers.",Ab zur Schrottpresse! Klick sie mit rechts an. Auf dem Touchpad tippst du mit zwei Fingern.
+TUTOR_HOLD,"Stay at the flag! When the circle is full, the press is yours.","Bleibt bei der Flagge! Ist der Kreis voll, gehört die Presse dir."
+TUTOR_SLOT,There is something new for you in the press. Fetch it: click the plus!,In der Presse steckt etwas Neues für dich. Hol es dir: Klick auf das Plus!
+TUTOR_BUILD,"Tin carts! They are strong against rascals. Click them, and your headquarters builds them.","Blechkarren! Die sind stark gegen Rabauken. Klick sie an, dann baut dein Hauptquartier welche."
+TUTOR_MARKET,The Crumb Thief has got the flea market. Grab it! It makes everything you have one level better.,"Der Krümeldieb hat den Flohmarkt. Schnapp ihn dir! Er macht alles, was du hast, eine Stufe besser."
+TUTOR_CUT,Bam! Now his tyre fort is cut off. A building only counts while it is linked to the headquarters.,"Rums! Jetzt ist seine Reifenburg abgeschnitten. Ein Gebäude zählt nur, solange es mit dem Hauptquartier verbunden ist."
+TUTOR_GUARD,"He is after your press! Without it your flea market is cut off, too. Quick, go back!",Er will deine Presse klauen! Ohne sie ist auch dein Flohmarkt abgeschnitten. Schnell zurück!
+TUTOR_THEIRS,That was close! Now it is our turn: take his press.,Das war knapp! Jetzt sind wir dran: Nimm ihm seine Presse weg.
+TUTOR_STORM,"Level three: now every troop comes double! Off to his headquarters, and stay at the flag until the circle is full.","Stufe drei: Jetzt kommt jeder Trupp doppelt! Ab zu seinem Hauptquartier, und bleibt an der Flagge, bis der Kreis voll ist."
+TUTOR_END,That is my gang! Cranes and towers are waiting in the other buildings. And the Big Riot has even more!,So macht man das! In den anderen Gebäuden warten Kräne und Türme auf dich. Und im Großen Krawall noch viel mehr!
+END_WIN_LESSON,You have overrun the headquarters. Now you know how it is done!,"Du hast das Hauptquartier überrannt. Jetzt weißt du, wie es geht!"

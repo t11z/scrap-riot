@@ -1,0 +1,39 @@
+# Scrap Riot on a computer of your own:
+#
+#   docker compose up -d
+#
+# The first time this builds the image, which takes a few minutes. Then the
+# game is at http://localhost:8080, and for everybody else in the same network
+# at http://ADDRESS-OF-THIS-COMPUTER:8080.
+#
+#   docker compose logs           what it says
+#   docker compose down           stops it
+#   docker compose up -d --build  after an update
+#
+# For a server on the internet, with a name and https, see compose.https.yml.
+#
+# What can be set, in a file .env beside this one or before the command:
+#   PORT=8080    where it is to be found
+#   ROOMS=40     how many rooms there may be at a time
+#   PEOPLE=200   how many people may be connected
+services:
+  scrap-riot:
+    build: .
+    image: scrap-riot
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      ROOMS: ${ROOMS:-40}
+      PEOPLE: ${PEOPLE:-200}
+    # It keeps nothing: no accounts, no names, no matches.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Throws away its old lines by itself.
+    logging:
+      driver: local

@@ -1,0 +1,23 @@
+.godot/
+export/
+build/
+*.log
+.DS_Store
+.claude/worktrees/
+
+# The sounds, which must not be handed out one by one, and the raw material:
+# see assets/README.md and tools/sounds.mjs.
+/game/assets/audio
+/game/assets/music
+/game/assets/voice
+/assets/elevenlabs
+/assets/meshy
+
+# Made from the language file on import.
+*.translation
+
+# Written for the length of a recording (tools/film.mjs).
+/game/override.cfg
+
+# Python leaves these next to tools that import each other.
+__pycache__/

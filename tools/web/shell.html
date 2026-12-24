@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<!--
+	The page the browser version runs in. Godot fills in the $GODOT_ names
+	when it exports; tools/web/make_shell.py fills in the logo and writes
+	the result to game/web/shell.html, which is what the export uses.
+	tools/web/build.mjs then puts the files of the game beside the page and
+	their names into it.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	background: #211a14;
+	color: #fff4dc;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+/*
+	The loading display lies over the game until the game says it is ready.
+	Everything that moves here moves by `transform` alone, in animations the
+	browser runs apart from the page's own work: the tyre keeps rolling and
+	the bar keeps creeping while the game holds the page for seconds to
+	build the yard and its drawing programs.
+*/
+#loading {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient(ellipse at 50% 42%, #4a3625 0%, #2a2018 55%, #17110c 100%);
+	opacity: 1;
+	transition: opacity 0.45s ease-out;
+}
+
+#loading.gone {
+	opacity: 0;
+	pointer-events: none;
+}
+
+#logo {
+	width: min(74vw, 76vh, 620px);
+	height: auto;
+	will-change: transform;
+	animation: float 3.4s ease-in-out infinite;
+}
+
+@keyframes float {
+	0%, 100% {
+		transform: translateY(0) rotate(-0.7deg);
+	}
+	50% {
+		transform: translateY(-1.4%) rotate(0.7deg);
+	}
+}
+
+#gauge {
+	position: relative;
+	width: min(62vw, 500px);
+	height: 34px;
+	margin-top: 3vh;
+}
+
+#track {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border: 5px solid #2b2118;
+	border-radius: 20px;
+	background: #3b2e23;
+	box-shadow: 0 0 0 4px #fff4dc, 0 9px 0 4px rgba(0, 0, 0, 0.3);
+}
+
+#fill {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(#ffb84d 0%, #f28a1e 48%, #d8700f 100%);
+	transform: translateX(-100%);
+	will-change: transform;
+}
+
+/* As wide as the bar and shifted along it: its left edge is where the bar ends. */
+#mover {
+	position: absolute;
+	inset: 0;
+	transform: translateX(0%);
+	will-change: transform;
+	pointer-events: none;
+}
+
+#tyre {
+	position: absolute;
+	left: -37px;
+	top: 50%;
+	width: 74px;
+	height: 74px;
+	margin-top: -37px;
+	will-change: transform;
+	animation: roll 1.2s linear infinite;
+}
+
+@keyframes roll {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* What the bar stands for, in words, once it takes longer than a moment. */
+#note {
+	min-height: 1.4em;
+	margin-top: 3.4vh;
+	color: #f3dfbd;
+	font: 700 clamp(1rem, 2.3vh, 1.35rem)/1.4 ui-rounded, 'Arial Rounded MT Bold', system-ui, 'Segoe UI', Roboto, sans-serif;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	opacity: 0;
+	transition: opacity 0.4s;
+}
+
+#note.shown {
+	opacity: 1;
+}
+
+#notice {
+	display: none;
+	max-width: 34rem;
+	margin: 3vh 2rem 0;
+	padding: 1rem 1.25rem;
+	border: 4px solid #2b2118;
+	border-radius: 16px;
+	background: #fff4dc;
+	color: #2b2118;
+	font: 600 1.05rem/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+	text-align: center;
+}
+
+/* For whoever runs the server. */
+#notice small {
+	display: block;
+	margin-top: 0.3rem;
+	font-size: 0.72em;
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+#notice button {
+	display: block;
+	margin: 0.9rem auto 0;
+	padding: 0.5rem 1.4rem;
+	border: 3px solid #2b2118;
+	border-radius: 999px;
+	background: #f28a1e;
+	color: #2b2118;
+	font: inherit;
+	cursor: pointer;
+}
+
+#loading.failed #gauge,
+#loading.failed #note {
+	display: none;
+}
+
+#loading.failed #notice {
+	display: block;
+}
+
+#loading.failed #logo {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#logo {
+		animation: none;
+	}
+}
+		</style>
+		<script>
+// Once per picture the engine's page code asks the graphics card whether
+// the scissor test is on (Emscripten, blitOffscreenFramebuffer). To answer,
+// the browser has to wait for its graphics process, in the middle of every
+// picture. The page knows the answer: it is what the game last set. Where
+// the graphics card is the slow part this alone gains nothing, the wait
+// only moves to the next call that needs the card; it is one forced stop
+// less on every other computer.
+(function () {
+	const C = window.WebGL2RenderingContext;
+	if (!C) {
+		return;
+	}
+	const SCISSOR_TEST = 0x0C11;
+	const proto = C.prototype;
+	const enable = proto.enable;
+	const disable = proto.disable;
+	const getParameter = proto.getParameter;
+	proto.enable = function (cap) {
+		if (cap === SCISSOR_TEST) {
+			this.scrapRiotScissor = true;
+		}
+		return enable.call(this, cap);
+	};
+	proto.disable = function (cap) {
+		if (cap === SCISSOR_TEST) {
+			this.scrapRiotScissor = false;
+		}
+		return disable.call(this, cap);
+	};
+	proto.getParameter = function (name) {
+		if (name === SCISSOR_TEST) {
+			return this.scrapRiotScissor === true;
+		}
+		return getParameter.call(this, name);
+	};
+}());
+		</script>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<div id="loading">
+			<img id="logo" alt="$GODOT_PROJECT_NAME" src="data:image/webp;base64,@LOGO@">
+			<div id="gauge">
+				<div id="track"><div id="fill"></div></div>
+				<div id="mover">
+					<svg id="tyre" viewBox="-31 -31 62 62" aria-hidden="true">
+						<circle r="29.5" fill="#fff4dc"/>
+						<g fill="#2b2118">
+							<circle r="24"/>
+							<rect id="tread" x="-3.4" y="-27" width="6.8" height="7" rx="1.5"/>
+							<use href="#tread" transform="rotate(30)"/>
+							<use href="#tread" transform="rotate(60)"/>
+							<use href="#tread" transform="rotate(90)"/>
+							<use href="#tread" transform="rotate(120)"/>
+							<use href="#tread" transform="rotate(150)"/>
+							<use href="#tread" transform="rotate(180)"/>
+							<use href="#tread" transform="rotate(210)"/>
+							<use href="#tread" transform="rotate(240)"/>
+							<use href="#tread" transform="rotate(270)"/>
+							<use href="#tread" transform="rotate(300)"/>
+							<use href="#tread" transform="rotate(330)"/>
+						</g>
+						<circle r="18" fill="#4b3d32"/>
+						<path d="M -14.5 -6 A 15.7 15.7 0 0 1 -6 -14.5" fill="none" stroke="#7a6757" stroke-width="2.6" stroke-linecap="round"/>
+						<rect x="6.5" y="6" width="9" height="6.5" rx="1.2" transform="rotate(42 11 9)" fill="#ffcf3a" stroke="#2b2118" stroke-width="1.4"/>
+						<circle r="10.5" fill="#9aa3ad" stroke="#2b2118" stroke-width="2.4"/>
+						<g fill="#2b2118">
+							<circle cx="0" cy="-6" r="1.45"/>
+							<circle cx="5.7" cy="-1.85" r="1.45"/>
+							<circle cx="3.5" cy="4.85" r="1.45"/>
+							<circle cx="-3.5" cy="4.85" r="1.45"/>
+							<circle cx="-5.7" cy="-1.85" r="1.45"/>
+							<circle r="2.3"/>
+						</g>
+					</svg>
+				</div>
+			</div>
+			<div id="note" role="status"></div>
+			<div id="notice" role="alert"></div>
+		</div>
+
+		<noscript>
+			This game needs JavaScript. Dieses Spiel braucht JavaScript.
+		</noscript>
+
+		<script>
+// Full screen, for the game to ask for (see client/screen_mode.gd).
+//
+// Browsers leave full screen when somebody presses Esc, which in the game is
+// the key for the pause. Some let a page have that key; leaving then takes
+// holding it down. There are two ways to ask for that. One is an option of
+// the request itself. The other locks single keys, and may put a question on
+// the screen first: that way is only taken where the answer is already yes.
+window.scrapRiotScreen = (function () {
+	const canvas = document.getElementById('canvas');
+	let mayLock = false;
+	if (navigator.keyboard && navigator.keyboard.lock && navigator.permissions) {
+		navigator.permissions.query({ name: 'keyboard-lock' }).then((answer) => {
+			mayLock = answer.state === 'granted';
+			answer.onchange = () => {
+				mayLock = answer.state === 'granted';
+			};
+		}, () => {});
+	}
+	// Also true for the browser's own full screen (F11), which a page can
+	// neither start nor end.
+	const filled = window.matchMedia('(display-mode: fullscreen)');
+	return {
+		possible: () => !!(document.fullscreenEnabled && canvas.requestFullscreen),
+		full: () => !!document.fullscreenElement || filled.matches,
+		fill() {
+			canvas.requestFullscreen({ navigationUI: 'hide', keyboardLock: 'browser' }).then(() => {
+				if (mayLock) {
+					navigator.keyboard.lock(['Escape']).catch(() => {});
+				}
+			}, () => {});
+		},
+		leave() {
+			if (document.fullscreenElement) {
+				document.exitFullscreen().catch(() => {});
+			}
+		},
+	};
+}());
+		</script>
+		<script>
+// The wheel, measured in clicks.
+//
+// Two fingers on a touchpad send dozens of small events for a single stroke,
+// a wheel sends one for each click, and every browser counts them in its own
+// way. The engine hears of all of them in the same way from here: a hundred
+// pixels are a click of the wheel (see client/camera_rig.gd).
+(function () {
+	const canvas = document.getElementById('canvas');
+	const CLICK = 100;
+	const LEAST = 45; // A wheel that clicks never tells less for a click.
+	const SPREAD = 13; // What two fingers that spread or close tell for one.
+	let handing = false;
+
+	function clicks(event) {
+		// Asked for first: only then Firefox tells lines as lines.
+		const unit = [1, CLICK / 3, CLICK][event.deltaMode];
+		const by = event.deltaY * unit;
+		// Browsers also give the clicks themselves, but with the strokes of
+		// a touchpad each means something else by that.
+		const told = Math.abs(event.wheelDeltaY || 0) / 120;
+		if (told >= 1 && Number.isInteger(told) && Math.abs(by) / told > LEAST) {
+			return Math.sign(by) * told;
+		}
+		return by / (event.ctrlKey ? SPREAD : CLICK);
+	}
+
+	window.addEventListener('wheel', (event) => {
+		if (handing || event.target !== canvas) {
+			return;
+		}
+		// Also keeps the browser from zooming the page and from leaving it.
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		handing = true;
+		canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: clicks(event) * CLICK, cancelable: true }));
+		handing = false;
+	}, { capture: true, passive: false });
+}());
+		</script>
+		<script>/*@PLAYER@*/</script>
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+// The files of the game beside this page, filled in by tools/web/build.mjs.
+const FILES = /*@FILES@*/ null;
+
+(function () {
+	const root = document.getElementById('loading');
+	const fill = document.getElementById('fill');
+	const mover = document.getElementById('mover');
+	const note = document.getElementById('note');
+	const notice = document.getElementById('notice');
+	const german = (navigator.language || '').toLowerCase().startsWith('de');
+	const SAYS = german ? {
+		fetching: (got, all) => `Schrott wird angeliefert: ${got} von ${all} MB`,
+		building: 'Der Hof wird aufgebaut',
+		failed: 'Das Spiel konnte nicht starten.',
+		lost: 'Die Verbindung ist abgerissen.',
+		lacks: 'Diesem Browser fehlt: ',
+		again: 'Nochmal versuchen',
+	} : {
+		fetching: (got, all) => `Scrap is being delivered: ${got} of ${all} MB`,
+		building: 'Building the yard',
+		failed: 'The game could not start.',
+		lost: 'The connection was lost.',
+		lacks: 'This browser lacks: ',
+		again: 'Try again',
+	};
+
+	// --- The bar ---
+	//
+	// It shows time, not bytes: the part of the way behind us of the whole
+	// way there will probably be. How long fetching still takes follows from
+	// how fast it has been going; how long the computer then needs to start
+	// the game, from the last visit.
+
+	// How the bar creeps to where it is sent: fast at first, then ever
+	// slower. In the time it is given it covers 95 hundredths of the way and
+	// in as much time again the rest, so it is still moving when a stretch
+	// takes longer than expected. These are the points of that curve.
+	const POINTS = 24;
+	const CREEP = [];
+	for (let i = 0; i <= POINTS; i++) {
+		CREEP.push((1 - Math.exp(-6 * i / POINTS)) / (1 - Math.exp(-6)));
+	}
+	let run = { from: 0, to: 0, start: 0, ms: 1 };
+	let moving = [];
+	let over = false;
+
+	// Where the bar is, worked out from what it was last told. The browser
+	// moves it by itself, also while this page is held up, and what the
+	// page could ask the browser about it is out of date just then.
+	function where(now) {
+		const u = Math.min(Math.max((now - run.start) / run.ms, 0), 1) * POINTS;
+		const i = Math.min(Math.floor(u), POINTS - 1);
+		return run.from + (run.to - run.from) * (CREEP[i] + (CREEP[i + 1] - CREEP[i]) * (u - i));
+	}
+
+	// Sends the bar on to `to` (0 to 1), to be nearly there in `seconds`.
+	// It never runs backwards.
+	function aim(to, seconds) {
+		if (over) {
+			return;
+		}
+		const now = performance.now();
+		const from = where(now);
+		to = Math.max(from, Math.min(to, 1));
+		run = { from, to, start: now, ms: Math.max(seconds, 0.05) * 2000 };
+		const along = (shift) => CREEP.map((c) => ({ transform: `translateX(${(shift + (from + (to - from) * c) * 100).toFixed(3)}%)` }));
+		const timing = { duration: run.ms, easing: 'linear', fill: 'forwards' };
+		const next = [fill.animate(along(-100), timing), mover.animate(along(0), timing)];
+		for (const old of moving) {
+			old.cancel();
+		}
+		moving = next;
+	}
+
+	const total = FILES ? FILES.bytes : 0;
+	let got = 0;
+	// When the last byte came, in seconds since the page was opened.
+	let whole = 0;
+	// The seconds from there to the title.
+	let rest = 6;
+	try {
+		rest = Math.min(Math.max(Number(localStorage.getItem('scrapRiotRest')) || rest, 1), 60);
+	} catch (e) {
+		// No memory allowed, the guess has to do.
+	}
+	const seen = [];
+
+	// The part of the way that will lie behind us `ahead` seconds from now.
+	function share(ahead) {
+		const now = performance.now() / 1000;
+		let left = 0;
+		if (!whole) {
+			// How fast it went during the last few seconds.
+			seen.push([now, got]);
+			while (seen.length > 2 && now - seen[0][0] > 5) {
+				seen.shift();
+			}
+			const speed = (got - seen[0][1]) / Math.max(now - seen[0][0], 0.001);
+			left = speed > 0 ? Math.min((total - got) / speed, 600) : 15;
+		}
+		const start = Math.max(rest - (whole ? now - whole : 0), rest * 0.12);
+		return (now + ahead) / (now + Math.max(left + start, ahead * 1.05));
+	}
+
+	function look(ahead) {
+		aim(share(ahead), ahead);
+		const now = performance.now() / 1000;
+		if (!whole && now > 1.5) {
+			say(SAYS.fetching(Math.floor(got / 1e6), Math.ceil(total / 1e6)));
+		} else if (whole && now - whole > 1.5) {
+			say(SAYS.building);
+		}
+	}
+
+	function say(text) {
+		if (note.textContent !== text) {
+			note.textContent = text;
+		}
+		note.classList.add('shown');
+	}
+
+	const watch = setInterval(() => look(1), 250);
+
+	function lift() {
+		if (over) {
+			return;
+		}
+		clearInterval(watch);
+		aim(1, 0.1);
+		over = true;
+		window.scrapRiot.liftedAt = performance.now();
+		try {
+			localStorage.setItem('scrapRiotRest', (performance.now() / 1000 - whole).toFixed(1));
+		} catch (e) {
+			// Then the next visit guesses again.
+		}
+		setTimeout(() => {
+			root.classList.add('gone');
+			setTimeout(() => root.remove(), 600);
+		}, 220);
+	}
+
+	function fail(lead, detail) {
+		console.error(`${lead} ${detail || ''}`);
+		if (over) {
+			return;
+		}
+		over = true;
+		clearInterval(watch);
+		notice.textContent = lead;
+		if (detail) {
+			const small = document.createElement('small');
+			small.textContent = detail;
+			notice.append(small);
+		}
+		const again = document.createElement('button');
+		again.textContent = SAYS.again;
+		again.onclick = () => window.location.reload();
+		notice.append(again);
+		root.classList.add('failed');
+	}
+
+	// What the game calls (see client/loading.gd).
+	let heard = false;
+	window.scrapRiot = {
+		// The game is running and says how far its own building will have
+		// come (0 to 1) in how many seconds.
+		loading(to, seconds) {
+			heard = true;
+			clearInterval(watch);
+			const from = where(performance.now());
+			aim(from + (1 - from) * to, seconds);
+			if (note.classList.contains('shown')) {
+				say(SAYS.building);
+			}
+		},
+		// Everything is built and has been drawn once.
+		ready: lift,
+	};
+
+	// --- The files ---
+
+	// Without a secure connection, as from a server in the home network
+	// (http://192.168.…), browsers lend a page no sound modules. The engine
+	// has an older way to make sound, but asks for the modules before it
+	// takes that. So it gets a stand-in, once; the second time it looks, to
+	// choose the way, there is nothing. The module it wants first only tells
+	// how far a sound has come, which the game never asks.
+	const sound = window.BaseAudioContext && BaseAudioContext.prototype;
+	if (!window.isSecureContext && sound && !('audioWorklet' in sound)) {
+		Object.defineProperty(sound, 'audioWorklet', {
+			configurable: true,
+			get() {
+				delete sound.audioWorklet;
+				return { addModule: async () => {} };
+			},
+		});
+		window.AudioWorkletNode = function (ctx) {
+			return Object.assign(ctx.createGain(), {
+				port: { postMessage() {} },
+				parameters: { get: () => ({ setValueAtTime() {} }) },
+			});
+		};
+	}
+	const lacking = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED })
+		.filter((feature) => !feature.startsWith('Secure Context'));
+	if (typeof DecompressionStream === 'undefined') {
+		lacking.push('DecompressionStream');
+	}
+	if (lacking.length !== 0) {
+		fail(SAYS.lacks + lacking.join(', '));
+		return;
+	}
+	if (!FILES) {
+		fail(SAYS.failed, 'made without tools/web/build.mjs');
+		return;
+	}
+
+	// The textures the graphics card packed (tools/web/pictures.js), for the
+	// game to fetch (see client/pictures.gd).
+	const packed = [];
+	let missing = FILES.pictures.length;
+	window.scrapRiotPictures = {
+		next() {
+			if (packed.length > 0) {
+				const p = packed[0];
+				return `${p.name}|${p.format}|${p.width}|${p.height}`;
+			}
+			return missing === 0 ? 'done' : '';
+		},
+		bytes() {
+			missing -= 1;
+			return new Uint8Array(packed.shift().data);
+		},
+	};
+
+	const wanted = {};
+	const file = (name) => new Promise((resolve) => {
+		wanted[name] = resolve;
+	});
+	const job = { files: FILES.files, list: FILES.pictures, skip: half_size() ? 1 : 0, version: FILES.worker };
+
+	// The textures at half their size take a quarter of the memory. That is
+	// for the low level of graphics, which the game notes down here when
+	// somebody chooses it (client/quality.gd), and for computers with little
+	// memory as long as nobody has chosen another level.
+	function half_size() {
+		let level = new URLSearchParams(window.location.search).get('quality');
+		try {
+			level = level || localStorage.getItem('scrapRiotPictures');
+		} catch (e) {
+			// Then nothing was noted down.
+		}
+		if (level === 'high' || level === 'medium') {
+			return false;
+		}
+		return level === 'low' || navigator.deviceMemory <= 4;
+	}
+
+	function take(message) {
+		if (message.got) {
+			got += message.got;
+			if (got >= total && !whole) {
+				whole = performance.now() / 1000;
+			}
+		} else if (message.file) {
+			wanted[message.file](message.data);
+		} else if (message.data) {
+			packed.push(message);
+		} else if (message.unable) {
+			work_here();
+		} else if (message.missing) {
+			// Somebody kept an old copy of this page while the game was
+			// renewed. Fetching the page again puts that right, once.
+			let again = false;
+			try {
+				again = !sessionStorage.getItem('scrapRiotAgain');
+				sessionStorage.setItem('scrapRiotAgain', 'yes');
+			} catch (e) {
+				// Better a message than going round in circles.
+			}
+			if (again) {
+				window.location.reload();
+			} else {
+				fail(SAYS.failed, message.failed);
+			}
+		} else if (message.failed) {
+			fail(SAYS.lost, message.failed);
+		}
+	}
+
+	// Where a worker may not draw, this page packs the pictures itself.
+	function work_here() {
+		const script = document.createElement('script');
+		script.src = FILES.worker;
+		script.onload = () => window.ScrapRiotPacker.work(job, take);
+		script.onerror = () => take({ missing: true, failed: FILES.worker });
+		document.head.append(script);
+	}
+
+	try {
+		const worker = new Worker(FILES.worker);
+		worker.onmessage = (event) => {
+			take(event.data);
+			if (event.data.done) {
+				worker.terminate();
+			}
+		};
+		worker.onerror = (event) => {
+			event.preventDefault();
+			work_here();
+		};
+		worker.postMessage(job);
+	} catch (e) {
+		work_here();
+	}
+
+	// --- The engine ---
+
+	const PACK = 'game.pck';
+	const engine = new Engine(Object.assign({}, GODOT_CONFIG, { executable: FILES.engine, mainPack: PACK }));
+	const started = file('engine').then((data) => {
+		// The engine fetches its program itself. It gets what is there.
+		const fetch = window.fetch;
+		window.fetch = function (what, ...more) {
+			if (what === `${FILES.engine}.wasm`) {
+				window.fetch = fetch;
+				return Promise.resolve(new Response(data));
+			}
+			return fetch.call(window, what, ...more);
+		};
+		return engine.init(FILES.engine);
+	});
+	const loaded = file('game').then((data) => engine.preloadFile(data, PACK));
+	Promise.all([started, loaded]).then(() => {
+		// This holds the page for a while.
+		look(Math.max(rest * 0.4, 1));
+		return engine.start({ args: ['--main-pack', PACK].concat(GODOT_CONFIG.args) });
+	}).then(() => {
+		// A game that says nothing about its loading shows itself at once,
+		// and one that never gets ready is not kept hidden for ever.
+		setTimeout(() => {
+			if (!heard) {
+				lift();
+			}
+		}, 180000);
+	}, (error) => fail(SAYS.failed, error && error.message ? error.message : String(error)));
+}());
+		</script>
+	</body>
+</html>

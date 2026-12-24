@@ -1,0 +1,91 @@
+# Builds the image as everybody does who hosts the game, starts it with the one
+# command, and plays a match against it.
+name: Image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths-ignore:
+      - '**.md'
+      - 'tools/assets/**'
+      - 'tools/audio/**'
+      - 'tools/ground/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The second one stands for ARM servers. Little goes wrong there alone,
+        # so a pull request does without it, unless it has the label "arm".
+        computer: ${{ fromJSON(github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'arm') && '["ubuntu-latest"]' || '["ubuntu-latest", "ubuntu-24.04-arm"]') }}
+    runs-on: ${{ matrix.computer }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the game with one command
+        run: |
+          docker compose up -d --wait --wait-timeout 60
+          docker image ls scrap-riot
+          docker compose exec -T scrap-riot find /srv/web -type f -printf '%P\n' > names.txt
+
+      - name: Look at what the web server hands out
+        run: |
+          here=http://localhost:8080
+          curl -sSfI $here/ | grep -i '^cache-control: no-cache'
+          curl -sSf $here/ | grep -q 'scrapRiotTogether = true'
+          while read -r name; do
+            head=$(curl -sSfI "$here/$name")
+            if [[ $name != index.html ]]; then
+              grep -qi '^cache-control: .*immutable' <<< "$head" || { echo "$name: $head"; exit 1; }
+            fi
+          done < names.txt
+          echo "all $(wc -l < names.txt) files are there"
+          [[ $(curl -s -o /dev/null -w '%{http_code}' $here/server/scrap-riot.pck) == 404 ]]
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Get into a match with a browser
+        # There is no graphics card here, so this says nothing about how fast
+        # the game runs or how it sounds. The other computer has no browser.
+        if: runner.arch == 'X64'
+        run: node tools/web/together.mjs --page http://localhost:8080/ --only alone --software --view 640x360 --patience 5 --limit 400 --out pictures
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: pictures-${{ runner.arch }}
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Play a match against it
+        # With the Godot and the tests of the stage that built it.
+        run: |
+          docker build --quiet --target build --tag yard .
+          docker run --rm --network host yard godot --headless --path game --script res://tests/line_test.gd -- --server=ws://localhost:8080/ws 2>&1 | tee line.log
+          grep -q '^RESULT: OK' line.log
+
+      - name: Would it start under a name of its own?
+        run: |
+          docker run --rm --env SITE=game.example.org scrap-riot caddy validate --config /etc/caddy/Caddyfile
+          SITE=game.example.org docker compose -f compose.yml -f compose.https.yml config --quiet
+
+      - name: What it said
+        if: always()
+        run: |
+          docker compose logs
+          time docker compose down

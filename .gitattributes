@@ -1,0 +1,12 @@
+# Text files: normalise line endings.
+* text=auto eol=lf
+
+# Everything else stays as it is. There is no Git LFS here: its free allowance
+# would be used up after some thirty downloads.
+*.avif binary
+*.glb binary
+*.jpg binary
+*.png binary
+*.res binary
+*.ttf binary
+*.webp binary

@@ -1,0 +1,42 @@
+# Runs the rule tests without graphics on every push.
+name: Rule tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+
+jobs:
+  tests:
+    # A push to a branch with an open pull request would run twice.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch Godot
+        run: |
+          curl -sSfL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" godot
+          chmod +x godot
+
+      - name: Let Godot take in the files
+        # The first look at a fresh copy may complain about scripts that need
+        # each other. What counts is what the tests say.
+        run: ./godot --headless --path game --import > import.log 2>&1 || true
+
+      - name: Run the tests
+        run: |
+          ./godot --headless --path game --quit-after 3 --script res://tests/run_tests.gd -- --bench 2>&1 | tee test.log
+          grep -q "^RESULT: OK" test.log
