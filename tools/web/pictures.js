@@ -11,11 +11,12 @@
 // This file runs as a worker, beside the page and the starting engine. Where
 // a worker may not draw, the page loads it as an ordinary script instead.
 //
-// In:   { files: [{ name, parts: [{ url, bytes }], zipped }], skip, version,
+// In:   { files: [{ name, parts: [{ url, bytes, unpacked }], zipped }], skip, version,
 //         list: [{ name, url, bytes, kind, width, height, fill }] }
 //         files   fetched first, with the whole line to themselves, for the
 //                 engine can start with them while the pictures arrive.
-//                 Handed on in one piece, unpacked if `zipped` (gzip)
+//                 Handed on in one piece, unpacked if `zipped` (gzip). How
+//                 many bytes such a part has then, `unpacked` says
 //         list    the pictures. Kind is
 //                 colour: red, green, blue above, the fourth channel below
 //                         as grey, or not there at all and `fill` everywhere
@@ -739,27 +740,41 @@ void main() {
 		};
 	}
 
+	// How a file packed with gzip begins.
+	const GZIP = 0x1f;
+
 	// Fetches a file whole and says how it gets on. When the line breaks off
 	// it goes on from there, if the server can do that. A file the server
 	// does not have is not asked for again.
-	async function fetch_whole(url, bytes, arrived) {
+	//
+	// Some hosts notice that a file is packed and declare it, as itch.io does.
+	// Then the browser unpacks it on the way, and more bytes come out here than
+	// went over the line. What `arrived` hears are always those of the line.
+	async function fetch_whole({ url, bytes, unpacked }, arrived) {
 		let parts = [];
 		let got = 0;
+		let size = bytes;
+		const take = (more) => {
+			const before = Math.round(got / size * bytes);
+			got += more;
+			arrived(Math.round(got / size * bytes) - before);
+		};
 		for (let attempt = 1; ; attempt++) {
 			const before = got;
 			const stop = new AbortController();
 			let alarm = setTimeout(() => stop.abort(), SILENCE);
 			try {
-				const response = await fetch(url, { signal: stop.signal, headers: got > 0 ? { Range: `bytes=${got}-` } : {} });
+				// Where the browser unpacks, there is no going on in the middle.
+				const rest = got > 0 && size === bytes;
+				const response = await fetch(url, { signal: stop.signal, headers: rest ? { Range: `bytes=${got}-` } : {} });
 				if (!response.ok) {
 					const error = new Error(`${url}: ${response.status}`);
 					error.missing = response.status === 404 || response.status === 410;
 					throw error;
 				}
 				if (got > 0 && response.status !== 206) {
-					arrived(-got);
+					take(-got);
 					parts = [];
-					got = 0;
 				}
 				const reader = response.body.getReader();
 				for (;;) {
@@ -769,12 +784,14 @@ void main() {
 						break;
 					}
 					alarm = setTimeout(() => stop.abort(), SILENCE);
+					if (got === 0 && unpacked) {
+						size = value[0] === GZIP ? bytes : unpacked;
+					}
 					parts.push(value);
-					got += value.length;
-					arrived(value.length);
+					take(value.length);
 				}
-				if (got !== bytes) {
-					throw new Error(`${url}: ${got} of ${bytes} bytes`);
+				if (got !== size) {
+					throw new Error(`${url}: ${got} of ${size} bytes`);
 				}
 				return new Blob(parts);
 			} catch (error) {
@@ -782,7 +799,7 @@ void main() {
 				if (got > before) {
 					attempt = 1;
 				}
-				if (error.missing || attempt >= ATTEMPTS || got > bytes) {
+				if (error.missing || attempt >= ATTEMPTS || got > size) {
 					throw error;
 				}
 				await wait(500 * 2 ** attempt);
@@ -836,8 +853,8 @@ void main() {
 		}
 
 		const files = Promise.all(job.files.map(async (file) => {
-			let whole = new Blob(await Promise.all(file.parts.map((part) => fetch_whole(part.url, part.bytes, arrived))));
-			if (file.zipped) {
+			let whole = new Blob(await Promise.all(file.parts.map((part) => fetch_whole(part, arrived))));
+			if (file.zipped && new Uint8Array(await whole.slice(0, 1).arrayBuffer())[0] === GZIP) {
 				whole = new Response(whole.stream().pipeThrough(new DecompressionStream('gzip')));
 			}
 			const data = await whole.arrayBuffer();
@@ -878,7 +895,7 @@ void main() {
 		await Promise.all(rest.map(async (entry) => {
 			try {
 				await files;
-				const file = await lines.run(() => (over ? null : fetch_whole(entry.url, entry.bytes, arrived)));
+				const file = await lines.run(() => (over ? null : fetch_whole(entry, arrived)));
 				await ready;
 				await decoders.run(async () => {
 					if (over) {
