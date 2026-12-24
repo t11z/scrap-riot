@@ -10,7 +10,10 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
-      - 'site/**'
+      - 'site/*'
+      - 'site/pages/**'
+      - 'site/pictures/**'
+      - 'site/look/guide.*'
       - 'tools/assets/**'
       - 'tools/audio/**'
       - 'tools/ground/**'

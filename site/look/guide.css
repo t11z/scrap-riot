@@ -1,133 +1,8 @@
-/* The player guide, in the colours and shapes of the game (game/client/palette.gd
-   and game/client/ui): cream stickers with a thick dark edge and a hard shadow
-   on a darkened junkyard. */
-
-@font-face {
-	font-family: Fredoka;
-	src: url(fredoka.ttf) format('truetype');
-	font-weight: 300 700;
-	font-display: swap;
-}
-
-:root {
-	--paper: #fff4dc;
-	--shade: #ead9b4;
-	--ink: #2b2118;
-	--shadow: rgb(28 20 13 / .42);
-	--red: #e8493a;
-	--yellow: #ffcf3a;
-	--green: #67c24a;
-	--steel: #9aa3ad;
-	--teal: #2f8f8b;
-	--raccoon: #f28a1e;
-	--crow: #2f9be0;
-	--rat: #a65bd6;
-	--opossum: #7bc043;
-	--edge: 4px solid var(--ink);
-	--round: 18px;
-	--wide: 1180px;
-}
-
-* {
-	box-sizing: border-box;
-}
+/* What only the guide for players has. The colours, stickers and the rest that
+   every page around the game shares are in page.css. */
 
 html {
-	scroll-behavior: smooth;
 	scroll-padding-top: 84px;
-	scrollbar-color: var(--shade) var(--ink);
-	-webkit-text-size-adjust: 100%;
-}
-
-body {
-	margin: 0;
-	background: var(--ink);
-	color: var(--paper);
-	font: 400 1.125rem/1.5 Fredoka, 'Trebuchet MS', sans-serif;
-	overflow-x: clip;
-}
-
-/* The yard behind everything stays where it is. */
-body::before {
-	content: '';
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	background: linear-gradient(rgb(38 28 19 / .84), rgb(24 17 11 / .93)), url(../pictures/market.webp) center / cover;
-}
-
-img,
-svg {
-	display: block;
-	max-width: 100%;
-	height: auto;
-}
-
-a {
-	color: inherit;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 3px;
-}
-
-.card a {
-	color: #8c3a00;
-}
-
-:focus-visible {
-	outline: 4px solid var(--yellow);
-	outline-offset: 3px;
-	border-radius: 8px;
-}
-
-.card :focus-visible {
-	outline-color: var(--teal);
-}
-
-h1,
-h2,
-h3 {
-	margin: 0;
-	line-height: 1.12;
-	text-wrap: balance;
-}
-
-h2,
-.grown-ups h1,
-.lost h1 {
-	color: var(--yellow);
-	font-size: clamp(2rem, 5.4vw, 3.3rem);
-	font-weight: 650;
-	-webkit-text-stroke: 9px var(--ink);
-	paint-order: stroke fill;
-}
-
-h3 {
-	font-size: 1.45rem;
-	font-weight: 600;
-}
-
-p {
-	margin: .7em 0 0;
-	text-wrap: pretty;
-}
-
-.lead {
-	max-width: 46rem;
-	font-size: 1.3rem;
-	line-height: 1.42;
-}
-
-figure,
-ol,
-ul,
-dl {
-	margin: 0;
-}
-
-main {
-	max-width: var(--wide);
-	margin: 0 auto;
-	padding: 0 20px;
 }
 
 section {
@@ -162,58 +37,6 @@ section > .lead {
 
 /* --- Stickers -------------------------------------------------------------- */
 
-.card {
-	padding: 20px 24px 22px;
-	border: var(--edge);
-	border-radius: var(--round);
-	background: var(--paper);
-	color: var(--ink);
-	box-shadow: 0 6px 0 var(--shadow);
-}
-
-.card > :first-child {
-	margin-top: 0;
-}
-
-.button {
-	display: inline-block;
-	padding: 10px 28px 12px;
-	border: var(--edge);
-	border-radius: 22px;
-	background: var(--paper);
-	color: var(--ink);
-	font-size: 1.35rem;
-	font-weight: 600;
-	line-height: 1.2;
-	text-decoration: none;
-	box-shadow: 0 6px 0 var(--shadow);
-	transition: translate .08s, box-shadow .08s, filter .15s;
-}
-
-.button:hover {
-	filter: brightness(1.07);
-}
-
-.button:active {
-	translate: 0 4px;
-	box-shadow: 0 2px 0 var(--shadow);
-}
-
-.button.play {
-	background: var(--yellow);
-}
-
-.button.go {
-	background: var(--green);
-}
-
-.buttons {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 14px 18px;
-}
-
 kbd {
 	display: inline-block;
 	min-width: 1.75em;
@@ -231,7 +54,7 @@ figure {
 	position: relative;
 }
 
-figure + .card {
+section figure + .card {
 	margin-top: 22px;
 }
 
@@ -362,7 +185,7 @@ figcaption {
 	overflow: hidden;
 }
 
-.logo {
+h1 .logo {
 	width: clamp(240px, 30vw, 400px);
 	margin: 0 auto;
 	animation: arrive .7s cubic-bezier(.2, 1.6, .4, 1) both;
@@ -401,31 +224,11 @@ figcaption {
 	text-shadow: 0 2px 6px var(--ink);
 }
 
-.languages {
-	display: flex;
-	gap: 8px;
-}
-
 .hero .languages {
 	position: absolute;
 	right: 18px;
 	top: 16px;
 	z-index: 2;
-}
-
-.languages a {
-	padding: 4px 14px 6px;
-	border: 3px solid var(--ink);
-	border-radius: 14px;
-	background: var(--paper);
-	color: var(--ink);
-	font-size: 1rem;
-	font-weight: 500;
-	text-decoration: none;
-}
-
-.languages a[aria-current] {
-	background: var(--yellow);
 }
 
 .rascals {
@@ -1217,45 +1020,7 @@ ol.marks li::before {
 }
 
 
-/* --- The other pages and the foot ------------------------------------------ */
-
-.top {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	max-width: 860px;
-	margin: 0 auto;
-	padding: 20px 20px 0;
-}
-
-.top .logo {
-	width: 170px;
-	animation: none;
-}
-
-.grown-ups main {
-	max-width: 860px;
-	padding-top: 14px;
-}
-
-.grown-ups main > * + * {
-	margin-top: 26px;
-}
-
-.grown-ups main > .lead {
-	margin-top: 12px;
-}
-
-.card h2 {
-	color: var(--ink);
-	font-size: 1.6rem;
-	font-weight: 600;
-	-webkit-text-stroke: 0;
-}
-
-.card p + h2 {
-	margin-top: 1.2em;
-}
+/* --- The other pages ------------------------------------------------------- */
 
 pre {
 	margin: 14px 0 0;
@@ -1290,31 +1055,6 @@ code {
 
 .lost h1 p {
 	font-size: inherit;
-}
-
-footer {
-	max-width: var(--wide);
-	margin: 60px auto 0;
-	padding: 24px 20px 84px;
-	border-top: 4px solid rgb(255 244 220 / .18);
-	color: var(--shade);
-	font-size: 1rem;
-	text-align: center;
-}
-
-footer .links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 6px 24px;
-	margin: 0;
-	font-size: 1.1rem;
-	font-weight: 500;
-}
-
-footer a[aria-current] {
-	text-decoration: none;
-	opacity: .7;
 }
 
 
@@ -1354,12 +1094,9 @@ footer a[aria-current] {
 		padding-top: 56px;
 	}
 
-	.card:where(:not(.step, .poster, .troop)) {
+	.keys,
+	.tricks {
 		padding: 16px 18px 18px;
-	}
-
-	.lead {
-		font-size: 1.18rem;
 	}
 
 	.hero {
@@ -1410,23 +1147,8 @@ footer a[aria-current] {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-
-	*,
-	*::before,
-	*::after {
-		animation: none !important;
-		transition: none !important;
-	}
-}
-
 @media print {
 	.bar,
-	.languages,
-	.buttons,
 	.flown {
 		display: none;
 	}

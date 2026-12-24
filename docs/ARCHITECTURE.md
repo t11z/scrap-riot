@@ -156,12 +156,13 @@ little and keep what it has:
 | a number of the rules | `sim_defs.gd` | run the tests, `tell_rules.gd` (the guide shows it), and `experience.gd` if it is about troops |
 | what a match does | `sim_world.gd` | new state, event or order: a line in `NetCodec`, and `_show_events()` so that it is seen and heard |
 | a text | `game/i18n`, for the guide `site/guide.csv` | every language, in the same commit |
-| the languages | a new column in both, `GameSettings.LANGUAGES`, `project.godot` | texts in `shell.html`; pictures in `site/pictures` are optional |
+| the languages | a new column in both, `GameSettings.LANGUAGES`, `project.godot` | texts in `shell.html` and `docker/imprint.html`; pictures in `site/pictures` are optional |
 | a button or a screen | `StickerButton`, `UiOverlay`, `UiKit` | try it at 1024x640 and 1920x1080 |
 | an opponent | its class in `game/ai` | a series of matches with `game/tools/series.gd` |
 | a yard | its description in `game/mapgen` | the steps in [DEVELOPMENT.md](DEVELOPMENT.md#yards) |
 | a texture | `game/assets` | `bake_pictures.py`, or the browser build stops |
 | a new kind of surface | `game/client/shaders` | `game/client/warmup.gd`, or the match stalls when it first shows up |
+| the look of the guide or of `/imprint` | `site/look/page.css` | they share it; `guide.css` is for the guide alone |
 | what the server or the browser remembers | | `docker/imprint.html` and the page for grown-ups in the guide: both promise what is kept |
 
 ## Traps

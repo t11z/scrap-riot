@@ -70,7 +70,7 @@ func _init(with_others: bool) -> void:
 	add_child(_notices)
 	var imprint := PageLink.imprint()
 	_imprint = StickerButton.new("TITLE_IMPRINT", UiKit.PAPER, 18)
-	_imprint.pressed.connect(func() -> void: PageLink.open(imprint))
+	_imprint.pressed.connect(func() -> void: PageLink.open("%s?lang=%s" % [imprint, TranslationServer.get_locale().left(2)]))
 	_imprint.visible = imprint != ""
 	add_child(_imprint)
 	_effects = VolumeBar.new(false, false)

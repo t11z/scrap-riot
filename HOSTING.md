@@ -54,7 +54,8 @@ In a file `.env` beside `compose.yml`, or before the command:
 Some countries want to know who is behind a website, Germany for one, as soon as
 it is not only for family and friends. The game can show such a page. It appears
 at `/imprint` once `IMPRINT_NAME`, `IMPRINT_ADDRESS` and `IMPRINT_EMAIL` are set,
-with a link on the title and on the loading display. Until then there is neither.
+in English or German, with a link on the title and on the loading display. Until
+then there is neither.
 
 | Name | |
 | --- | --- |
@@ -72,10 +73,14 @@ variables in the text:
     IMPRINT_ADDRESS='Junkyard Lane 7|12345 Scrapton|Germany'
     IMPRINT_EMAIL='rosie@example.org'
 
-The privacy notice on that page says what the game and this container keep, in
-both languages. It cannot know about your surroundings. If a web server in front
-writes down addresses, or your provider does, say so in `IMPRINT_PRIVACY_…`.
-Nobody here is a lawyer, so please check whether the page is enough for you.
+The privacy notice on that page says what the game and this container keep. It
+cannot know about your surroundings. If a web server in front writes down
+addresses, or your provider does, say so in `IMPRINT_PRIVACY_…`. Nobody here is a
+lawyer, so please check whether the page is enough for you.
+
+A page of your own beside the game, such as a contact form, can look just like
+it. The style sheet is at `/look/page.css`, and its first lines show how to build
+such a page.
 
 ## On the internet
 
@@ -145,7 +150,8 @@ Then open `http://127.0.0.1:8060/` in two browsers.
   of them ends, the container does.
 - [docker/Caddyfile](docker/Caddyfile): files with a checksum in their name may
   be kept by browsers for ever; `/ws` leads to the game's server, `/imprint` to
-  [docker/imprint.html](docker/imprint.html).
+  [docker/imprint.html](docker/imprint.html), and `/look` to what that page
+  shares with the guide for players ([site/look/page.css](site/look/page.css)).
 - [game/server](game/server): rooms, seats and the matches. The server alone
   decides; browsers send orders and show what they are told.
 - [.github/workflows/image.yml](.github/workflows/image.yml) builds the image,

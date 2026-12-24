@@ -19,8 +19,9 @@
 // the same as a word, and {UNIT_BUGGY} what the game calls it.
 //
 // IMPRINT_URL in the environment adds a link to a page that says who is
-// responsible. That one is handed out by the game's server (docker/imprint.html),
-// so that the address stands in one place, and not in the history here.
+// responsible, and {lang} in it becomes the language of the page. The game's
+// server hands that one out (docker/imprint.html), so that the address stands in
+// one place, and not in the history here.
 //
 // Needs Node 22 or newer and nothing else.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -222,7 +223,7 @@ const BLOCKS = {
 
 	imprint_link(page) {
 		used.add('G_IMPRINT');
-		return imprint ? `<a href="${escaped(imprint)}">${say(page.lang, 'G_IMPRINT')}</a>` : '';
+		return imprint ? `<a href="${escaped(imprint.replaceAll('{lang}', page.lang))}">${say(page.lang, 'G_IMPRINT')}</a>` : '';
 	},
 
 	steps(page) {

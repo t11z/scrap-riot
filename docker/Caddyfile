@@ -39,8 +39,17 @@
 		reverse_proxy 127.0.0.1:8061
 	}
 
+	# What the pages beside the game look like: /imprint, and whatever else
+	# whoever runs this server puts there (see site/look/page.css).
+	handle_path /look/* {
+		root /srv/look
+		header Cache-Control no-cache
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+
 	# Who runs this server, and what the game keeps of its visitors. Only
-	# there when the settings say who that is (see HOSTING.md). The page asks
+	# there when the settings say who that is (see HOSTING.md). The game asks
 	# beforehand, to show a link to it or none: 204 means there is nothing.
 	handle /imprint {
 		@nobody `{env.IMPRINT_NAME} == "" || {env.IMPRINT_ADDRESS} == "" || {env.IMPRINT_EMAIL} == ""`

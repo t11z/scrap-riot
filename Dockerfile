@@ -42,6 +42,10 @@ FROM debian:trixie-slim
 RUN useradd --uid 10001 --no-create-home riot && install -d -o riot -g riot /data
 COPY --from=caddy /caddy /usr/local/bin/caddy
 COPY docker/Caddyfile docker/imprint.html /etc/caddy/
+# The pages beside the game look like the guide for players.
+COPY site/look/page.css site/look/yard.webp site/pictures/logo.webp game/assets/ui/icon.png /srv/look/
+COPY game/assets/fonts/display.ttf /srv/look/fredoka.ttf
+COPY game/assets/fonts/OFL.txt /srv/look/fredoka-licence.txt
 COPY --chmod=755 docker/start.sh docker/health.sh /usr/local/bin/
 COPY --from=server /out/server /srv/server
 COPY --from=build /out/web /srv/web

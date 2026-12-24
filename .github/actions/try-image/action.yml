@@ -31,6 +31,7 @@ runs:
         done < names.txt
         echo "all $(wc -l < names.txt) files are there"
         [[ $(curl -s -o /dev/null -w '%{http_code}' $here/server/scrap-riot.pck) == 404 ]]
+        [[ $(curl -s -o /dev/null -w '%{http_code}' $here/look/%2e%2e/server/scrap-riot.pck) != 200 ]]
 
     - uses: actions/setup-node@v7
       with:
@@ -72,7 +73,12 @@ runs:
         export IMPRINT_CONTACT='+49 (0) 123 456' IMPRINT_MORE='Also for https://example.org/game.' IMPRINT_PRIVACY_DE='Der Server steht im Keller.|Da ist es kalt.'
         docker compose -p named up -d --wait --wait-timeout 60
         expect "$(status -I http://localhost:8081/imprint)" 200 'the question for it'
-        expect "$(status http://localhost:8081/imprint)" 200 'the page'
+        speaks() { curl -sS -H "Accept-Language: $2" "http://localhost:8081/imprint$1" | grep -o '<html lang="[a-z]*'; }
+        expect "$(speaks '' '')" '<html lang="en' 'to a browser that does not say'
+        expect "$(speaks '' 'de-AT,de;q=0.9,en;q=0.8')" '<html lang="de' 'to an Austrian one'
+        expect "$(speaks '' 'fr-DE,fr;q=0.9,en;q=0.8')" '<html lang="en' 'to a French one in Germany'
+        expect "$(speaks '?lang=en' 'de')" '<html lang="en' 'to a German one that asks for English'
+        expect "$(status 'http://localhost:8081/imprint?lang=de')" 200 'the page'
         docker compose -p named down
         cat imprint.html
         for part in 'Erika &lt;Mustermann&gt;<br>Musterweg 1<br>12345 Musterstadt' 'href="mailto:hallo@example.org"' 'href="tel:+49123456"' \
@@ -80,6 +86,14 @@ runs:
           grep -qF -- "$part" imprint.html || { echo "missing: $part"; exit 1; }
         done
         ! grep -F '{{' imprint.html
+
+        # What it looks like: the files it names, and those its style sheet names.
+        look=http://localhost:8080/look
+        { grep -oE '"look/[^"]+' imprint.html | cut -d/ -f2; curl -sSf $look/page.css | grep -oE 'url\([^)]+' | cut -c5-; } | sort -u > look.txt
+        while read -r name; do
+          echo "$name: $(curl -sSfI $look/$name | grep -i '^content-type')"
+        done < look.txt
+        [[ $(wc -l < look.txt) == 5 ]]
 
     - name: Would it start under a name of its own?
       shell: bash
