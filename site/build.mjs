@@ -1,6 +1,7 @@
 // Builds the player guide, once for every language the game speaks:
 //
-//   node site/build.mjs [DIR]                   (default: build/site)
+//   node site/build.mjs [DIR]                   (default: build/site; one that
+//                                               holds anything else is refused)
 //   node tools/web/serve.mjs build/site --port 8095    to look at it
 //
 // Where things come from:
@@ -450,6 +451,12 @@ function write_page(page) {
 	write(`${page.lang}/${page.path}index.html`, render(read('pages/frame.html'), page).replace('<!-- content -->', () => content));
 }
 
+// Only an earlier guide is cleared away.
+const made = ['look', 'pictures', 'index.html', '404.html', ...languages];
+const others = existsSync(OUT) ? readdirSync(OUT).filter((name) => !made.includes(name)) : [];
+if (others.length > 0) problems.push(`${OUT} holds more than a guide (${others.slice(0, 3).join(', ')}), so it is left as it is`);
+if (process.argv[2]?.startsWith('-')) problems.push(`"${process.argv[2]}" is no folder. How it goes: node site/build.mjs [DIR]`);
+stop_at_problems();
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(HERE, 'look'), join(OUT, 'look'), { recursive: true });
