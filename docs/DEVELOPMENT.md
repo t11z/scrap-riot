@@ -159,12 +159,14 @@ three the clock runs out. Each column stands for 96 matches between computers:
 
 The game reads `game/i18n/strings.csv` and `together.csv`, the guide
 `site/guide.csv`: one line for a text, one column for a language. Run `--import`
-afterwards. The tests find words that do not fit on their button.
+afterwards, and look at the screens in that language: the tests notice some
+missing texts, but hardly any that are too long for their button.
 
 For a new language, add a column to all three files, the language to
 `GameSettings.LANGUAGES` ([game_settings.gd](../game/client/ui/game_settings.gd)),
 its files to `project.godot`, and the words of the loading display to
-`tools/web/shell.html`. The guide then builds itself in that language, too.
+`tools/web/shell.html`. The guide then builds itself in that language, too. The
+page about who runs a server has its texts in `docker/imprint.html`.
 
 ## The guide for players
 
@@ -177,6 +179,10 @@ It takes the names of troops, buildings and opponents from the game's language
 files and the numbers from `site/rules.json`, so it cannot promise what the game
 does not keep. The build stops if a text is missing in one language or a link
 leads nowhere.
+
+`site/look/page.css` holds the colours, the stickers and everything else that the
+guide shares with `/imprint` on the game's server. `guide.css` beside it is for
+the guide alone.
 
 ## Yards
 
