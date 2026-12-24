@@ -1,0 +1,195 @@
+keys,en,de
+G_LANGUAGE,English,Deutsch
+G_TITLE,Scrap Riot: the player guide,Scrap Riot: die Spielanleitung
+G_DESCRIPTION,"Four gangs of animals fight over a junkyard. How to play Scrap Riot, the free tactics game for the browser: troops, buildings, keys and Granny's best tricks.","Vier Tierbanden streiten um einen Schrottplatz. So spielst du Scrap Riot, das kostenlose Taktikspiel für den Browser: Trupps, Gebäude, Tasten und Omas beste Tricks."
+G_SKIP,Straight to the guide,Direkt zur Anleitung
+G_MENU,Contents,Inhalt
+G_LEAD,"Four gangs of animals, one junkyard, and nobody who tidies up. You are the boss of one of them. Chase the others off the yard with cans, bolts and hot toast, and grab everything that squeaks.","Vier Tierbanden, ein Schrottplatz und keiner, der aufräumt. Du bist der Boss von einer. Jag die anderen mit Dosen, Muttern und heißem Toast vom Hof und hol dir alles, was quietscht."
+G_PLAY,Play now,Jetzt spielen
+G_READ,Show me how first,"Erst mal gucken, wie's geht"
+G_SMALL,"Free, right in the browser, nothing to sign up for. You need a computer with a mouse or a touchpad. The first visit loads some 120 MB. Time enough to shake the crumbs out of your keyboard.","Kostenlos, direkt im Browser, ohne Anmeldung. Du brauchst einen Computer mit Maus oder Touchpad. Beim ersten Mal lädt das Spiel rund 120 MB. Zeit genug, um die Krümel aus der Tastatur zu schütteln."
+G_WHAT_NAV,What is it?,Worum geht's?
+G_WHAT_TITLE,What is it all about?,Worum geht's hier?
+G_WHAT_1,"The junkyard is divided into <b>sectors</b>. Each of them has a flag and a building. Grab the flag, and both are yours.","Der Schrottplatz ist in <b>Sektoren</b> geteilt. In jedem stehen eine Flagge und ein Gebäude. Holst du dir die Flagge, gehört dir beides."
+G_WHAT_2,"Every building teaches your gang something else: how to ram with shopping trolleys, hurl washing machines or arm a toaster. You choose what you go for.","Jedes Gebäude bringt deiner Bande etwas anderes bei: mit Einkaufswagen rammen, Waschmaschinen werfen, Toaster scharf stellen. Du suchst aus, worauf ihr setzt."
+G_WHAT_3,"Overrun the enemy <b>headquarters {lives:word} times</b>, and the junkyard is yours. If nobody has managed that after {match_minutes} minutes, whoever has more lives left wins, and if those are equal the sectors count. Still level? Then there are {overtime_minutes:word} minutes of overtime.","Überrenne das gegnerische <b>Hauptquartier {lives:word}mal</b>, und der Schrottplatz gehört dir. Ist das nach {match_minutes} Minuten noch keinem gelungen, gewinnt, wer mehr Leben übrig hat. Bei Gleichstand zählen die Sektoren. Immer noch gleich? Dann gibt es {overtime_minutes:word} Minuten Verlängerung."
+G_WHAT_4,"Nobody gets hurt. Whoever loses a brawl flies off the yard in a high arc, sees a few stars and sulks. You don't believe it? Click the troops on this page.","Kaputt geht dabei niemand. Wer eine Rauferei verliert, fliegt in hohem Bogen vom Hof, sieht ein paar Sternchen und schmollt. Glaubst du nicht? Klick mal auf die Trupps auf dieser Seite."
+G_OUT_ALT,"Raccoons, a crane and a buggy fly through the air among clouds of dust and yellow stars, in front of the headquarters of the crows with a yellow bus on its roof.","Waschbären, ein Kran und ein Buggy fliegen zwischen Staubwolken und gelben Sternen durch die Luft, vor dem Hauptquartier der Krähen mit einem gelben Bus auf dem Dach."
+G_OUT_CAPTION,Visiting hours at the crows' place are over.,Die Besuchszeit bei den Krähen ist vorbei.
+G_START_NAV,First match,Erste Partie
+G_START_TITLE,Your first match,Deine erste Partie
+G_START_LEAD,"Six steps, and you can tell everybody that you have always known how.","Sechs Schritte, und du kannst allen erzählen, du hättest das schon immer gekonnt."
+G_STEP_1_TITLE,Pick your troops,Trupps schnappen
+G_STEP_1,Hold the left mouse button and drag a box around your {UNIT_RABAUKEN}. Whoever wears a bright ring listens to you. Or click a single troop.,"Halte die linke Maustaste und zieh einen Kasten um deine {UNIT_RABAUKEN}. Wer einen hellen Ring hat, hört auf dich. Einen einzelnen Trupp klickst du einfach an."
+G_STEP_2_TITLE,Grab a flag,Flagge holen
+G_STEP_2,"Right-click a building, best of all the {BUILDING_PRESS} next door. Your troops run off and stand by its flag. After {flag_seconds:word} seconds the circle is full, and it is yours. On a touchpad, tap with two fingers.","Klick mit rechts auf ein Gebäude, am besten auf die {BUILDING_PRESS} nebenan. Deine Trupps rennen los und stellen sich an die Flagge. Nach {flag_seconds:word} Sekunden ist der Kreis voll, und sie gehört dir. Auf dem Touchpad tippst du mit zwei Fingern."
+G_STEP_3_TITLE,Make your choice,Etwas aussuchen
+G_STEP_3,A yellow arrow bounces at the bottom left. Click the plus and choose what your gang goes for. Every card shows in green what it beats and in red what beats it.,"Unten links hüpft jetzt ein gelber Pfeil. Klick auf das Plus und such aus, worauf deine Bande setzt. Jede Karte zeigt dir in Grün, wen sie schlägt, und in Rot, wer sie schlägt."
+G_STEP_4_TITLE,Get building,Bauen lassen
+G_STEP_4,"Click what your headquarters should build. Something is ready every {build_seconds} seconds, and it is the same for everybody. So whoever is behind builds just as much as the show-off in front.","Klick an, was dein Hauptquartier bauen soll. Alle {build_seconds} Sekunden wird etwas fertig, und das ist bei allen gleich. Wer hinten liegt, baut also genauso viel wie der Angeber da vorn."
+G_STEP_5_TITLE,Off to the flea market,Ab zum Flohmarkt
+G_STEP_5,"The {BUILDING_MARKET} is in the middle. It makes everything you have one level better. Sadly, the others know that too.","In der Mitte steht der {BUILDING_MARKET}. Er macht alles, was du hast, eine Stufe besser. Das wissen die anderen leider auch."
+G_STEP_6_TITLE,Storm the headquarters,Hauptquartier stürmen
+G_STEP_6,"Stand by the flag of the enemy headquarters and hold out for {hq_seconds} seconds. The first time they throw you out again, and {fresh_troops:word} fresh {UNIT_RABAUKEN} hop out of the door. So come back and do it once more!","Stell dich an die Flagge vom gegnerischen Hauptquartier und halte {hq_seconds} Sekunden durch. Beim ersten Mal werfen sie dich wieder raus, und {fresh_troops:word} frische {UNIT_RABAUKEN} hüpfen aus der Tür. Also komm wieder und mach es noch mal!"
+G_CAPTURE_ALT,Raccoons stand by a flag while an orange circle around them fills up.,"Waschbären stehen an einer Flagge, und um sie herum füllt sich ein orangefarbener Kreis."
+G_CHOOSER_ALT,"Five cards over the bottom left corner of the screen, one for every kind of building, with its troops and what it beats.","Fünf Karten über der linken unteren Ecke des Bildschirms, eine für jede Sorte Gebäude, mit ihren Trupps und dem, was sie schlagen."
+G_BRAWL_ALT,"Raccoons and crows with shopping trolleys, buggies and cranes brawl in the middle of the yard.","Waschbären und Krähen raufen mit Einkaufswagen, Buggys und Kränen in der Mitte des Hofs."
+G_BRAWL_CAPTION,A quiet afternoon at the flea market.,Ein ruhiger Nachmittag auf dem Flohmarkt.
+G_GRANNY_TITLE,Rather be shown?,Lieber gezeigt bekommen?
+G_GRANNY,Below the three opponents {COACH_NAME} is waiting with her traffic cone. She plays a whole match with you and tells you every move. Arguing is pointless.,Unter den drei Gegnern wartet {COACH_NAME} mit ihrem Verkehrshütchen. Sie spielt eine ganze Partie mit dir durch und sagt dir jeden Handgriff an. Widerspruch zwecklos.
+G_GRANNY_ALT,"Granny Sprocket, an old raccoon with a traffic cone, tells the player to drag a box around the troops.","Oma Schraube, eine alte Waschbärin mit einem Verkehrshütchen, erklärt, wie man einen Kasten um die Trupps zieht."
+G_SUPPLY_NAV,Supplies,Nachschub
+G_SUPPLY_TITLE,What the arrows are for,Wozu die Pfeile da sind
+G_SUPPLY_1,A sector only counts while a chain of your own sectors links it to your headquarters. The arrows on the ground show you that chain.,"Ein Sektor zählt nur, solange eine Kette aus deinen Sektoren ihn mit deinem Hauptquartier verbindet. Die Pfeile auf dem Boden zeigen dir diese Kette."
+G_SUPPLY_2,"If somebody steals a link from the middle, everything behind it is cut off. It no longer helps you, and its flags can be taken {cut_times:word} times as fast.","Klaut dir jemand ein Glied aus der Mitte, ist alles dahinter abgeschnitten. Es hilft dir nicht mehr, und die Flaggen dort sind {cut_times:word}mal so schnell weg."
+G_SUPPLY_3,That is mean. It is also a splendid idea: look for the spot that most of <i>their</i> sectors hang on.,"Das ist gemein. Und eine prima Idee: Such dir die Stelle, an der bei <i>den anderen</i> am meisten dranhängt."
+G_SUPPLY_ALT,"The flea market has just been lost, and the display says that the supply line is cut.","Der Flohmarkt ist gerade verloren, und die Anzeige meldet, dass die Versorgung gekappt ist."
+G_SIEGE_TITLE,Under siege!,Belagert!
+G_SIEGE,"If your headquarters is all you have left, a clock starts ticking. After {siege_seconds} seconds it costs you a life. Get out and grab a flag, any flag!","Hast du nur noch dein Hauptquartier, tickt eine Uhr. Nach {siege_seconds} Sekunden kostet dich das ein Leben. Raus da und eine Flagge holen, egal welche!"
+G_SIEGE_ALT,The headquarters of the crows with a red clock over its roof that counts down.,"Das Hauptquartier der Krähen, darüber eine rote Uhr, die herunterzählt."
+G_GANGS_NAV,Gangs,Banden
+G_GANGS_TITLE,Who is making all that noise?,Wer randaliert hier?
+G_GANGS_LEAD,All four gangs are equally strong. Take the one with the best excuses.,Alle vier Banden sind gleich stark. Nimm die mit den besten Ausreden.
+G_GANGS_NOTE,"Every gang has a colour and a shape of its own: a disc, a diamond, a triangle or a square. That way you can tell them apart on the small map as well.","Jede Bande hat ihre Farbe und ihr Zeichen: Kreis, Raute, Dreieck oder Quadrat. So erkennst du sie auch auf der kleinen Karte."
+G_BUILDINGS_NAV,Buildings,Gebäude
+G_BUILDINGS_TITLE,What is all this stuff?,Was steht da alles rum?
+G_BUILDINGS_LEAD,"Five kinds of building, five ways to get on the others' nerves. Your gang can use {slots:word} kinds at a time. You can always swap, but moving in takes {swap_seconds} seconds.","Fünf Sorten Gebäude, fünf Arten, den anderen auf den Keks zu gehen. {slots:Word} Sorten kann deine Bande gleichzeitig nutzen. Tauschen geht immer, nur dauert der Umbau {swap_seconds} Sekunden."
+G_BUILDINGS_LEVELS,"Your first building of a kind gives you level 1. A second one of the same kind adds a level, and so does the flea market. Level 3 is where it gets silly.","Das erste Gebäude einer Sorte bringt dir Stufe 1. Ein zweites derselben Sorte gibt eine Stufe dazu, der Flohmarkt auch. Ab Stufe 3 wird es albern."
+G_LEVEL,Level %d,Stufe %d
+G_BEATS,Beats,Schlägt
+G_LOSES,Loses to,Verliert gegen
+G_HQ,This is where your gang lives and where your troops are built. There is a school bus parked on the roof. Don't ask.,"Hier wohnt deine Bande, und hier werden deine Trupps gebaut. Auf dem Dach parkt ein Schulbus. Frag nicht."
+G_MARKET,"It builds nothing, but everything you have goes up a level. That is why there is always something going on here.","Er baut nichts, aber alles, was du hast, steigt um eine Stufe. Deshalb ist hier immer was los."
+G_RING_TITLE,What beats what?,Was schlägt was?
+G_RING,Every kind beats two others and loses to two. So look at what the others are building and take what hurts them most.,"Jede Sorte schlägt zwei andere und verliert gegen zwei. Schau also, was die anderen bauen, und nimm, was ihnen wehtut."
+G_RING_ALT,"A ring of the five kinds of building, with arrows from each to the two it beats.","Ein Ring aus den fünf Sorten Gebäude, mit Pfeilen von jeder zu den beiden, die sie schlägt."
+G_TROOPS_NAV,Troops,Trupps
+G_TROOPS_TITLE,Your troops,Deine Trupps
+G_TROOPS_LEAD,"No gang has more than {troops:word} places. Small troops share one, a {UNIT_MAGNETKRAN} needs two. In the game, rest the mouse on any troop, and it shows you whom it beats.","Mehr als {troops:word} Plätze hat keine Bande. Kleine Trupps teilen sich einen, ein {UNIT_MAGNETKRAN} braucht zwei. Lass im Spiel die Maus auf einem Trupp stehen, dann zeigt er dir, wen er schlägt."
+G_ALWAYS,Always there,Immer dabei
+G_SCREEN_NAV,Screen,Bildschirm
+G_SCREEN_TITLE,What is all that on the screen?,Was leuchtet da alles?
+G_SCREEN_ALT,"The screen during a match, with numbers on its parts. They are explained below.","Der Bildschirm während einer Partie, mit Zahlen an seinen Teilen. Darunter steht, was sie bedeuten."
+G_SCREEN_1,"<b>Who is ahead.</b> One field for every sector, and a crown for the first.","<b>Wer führt.</b> Ein Feld für jeden Sektor, und eine Krone für den Ersten."
+G_SCREEN_2,"<b>The lives</b> of the headquarters. Hearts are good, no hearts are bad.","<b>Die Leben</b> der Hauptquartiere. Herzen sind gut, keine Herzen sind schlecht."
+G_SCREEN_3,<b>The clock.</b> It is the only one here that runs backwards on purpose.,"<b>Die Uhr.</b> Sie ist die Einzige hier, die mit Absicht rückwärts läuft."
+G_SCREEN_4,"<b>Your places.</b> When the bar is full, nothing more gets built.","<b>Deine Plätze.</b> Ist der Balken voll, wird nichts mehr gebaut."
+G_SCREEN_5,"<b>What gets built.</b> The {UNIT_RABAUKEN} are always there, next to them are your two kinds of building with all they have to offer.","<b>Was gebaut wird.</b> Die {UNIT_RABAUKEN} sind immer da, daneben stehen deine beiden Sorten Gebäude mit allem, was sie zu bieten haben."
+G_SCREEN_6,"<b>Who you have picked,</b> and the orders for them.","<b>Wen du ausgewählt hast,</b> und darunter die Befehle."
+G_SCREEN_7,"<b>The small map.</b> A left click looks there, a right click sends your troops there.","<b>Die kleine Karte.</b> Ein Linksklick schaut hin, ein Rechtsklick schickt deine Trupps hin."
+G_SCREEN_8,"<b>Sound, help and pause.</b> For when dinner is ready.","<b>Ton, Hilfe und Pause.</b> Falls das Essen fertig ist."
+G_KEYS_NAV,Keys,Tasten
+G_KEYS_TITLE,Keys for show-offs,Tasten für Angeber
+G_KEYS_LEAD,The mouse is all you need. With the keys you are faster.,Die Maus reicht völlig. Mit den Tasten bist du schneller.
+G_KEYS_MOUSE,Mouse,Maus
+G_KEYS_TROOPS,Troops,Trupps
+G_KEYS_YARD,Yard and building,Hof und Bauen
+G_KEYS_REST,Everything else,Alles andere
+G_KEY_LEFT,"Left click, or drag a box",Linksklick oder Kasten ziehen
+G_KEY_LEFT_DOES,pick troops,Trupps auswählen
+G_KEY_DOUBLE,Double click,Doppelklick
+G_KEY_DOUBLE_DOES,pick all of this kind,alle dieser Sorte auswählen
+G_KEY_SHIFT,<kbd>Shift</kbd> + click,<kbd>Umschalt</kbd> + Klick
+G_KEY_SHIFT_DOES,add to those you have picked,zu den ausgewählten dazunehmen
+G_KEY_RIGHT,Right click,Rechtsklick
+G_KEY_RIGHT_DOES,"go there, attack, or grab the flag of a building","hinlaufen, angreifen oder die Flagge eines Gebäudes holen"
+G_KEY_WHEEL,"Wheel, or two fingers",Mausrad oder zwei Finger
+G_KEY_WHEEL_DOES,zoom,näher ran und weiter weg
+G_KEY_ALL_DOES,pick all troops,alle Trupps auswählen
+G_KEY_ATTACK,"<kbd>Q</kbd>, then click","<kbd>Q</kbd>, dann klicken"
+G_KEY_ATTACK_DOES,go there and fight everybody on the way,hinlaufen und unterwegs mit jedem raufen
+G_KEY_STOP_DOES,stop,anhalten
+G_KEY_RALLY,"<kbd>R</kbd>, then click","<kbd>R</kbd>, dann klicken"
+G_KEY_RALLY_DOES,where new troops should gather,wo neue Trupps sich sammeln sollen
+G_KEY_GROUP,<kbd>Ctrl</kbd> + <kbd>1</kbd> to <kbd>9</kbd>,<kbd>Strg</kbd> + <kbd>1</kbd> bis <kbd>9</kbd>
+G_KEY_GROUP_DOES,make a group of them; the number alone calls it back,eine Gruppe daraus machen; die Zahl allein ruft sie zurück
+G_KEY_SPECIAL_DOES,the special move of your first or second kind of building,die Spezialkraft deiner ersten oder zweiten Sorte Gebäude
+G_KEY_BUILD_DOES,build something else next,als Nächstes etwas anderes bauen
+G_KEY_SCRAP,<kbd>Del</kbd>,<kbd>Entf</kbd>
+G_KEY_SCRAP_DOES,take down the tower or wall you have picked,den ausgewählten Turm oder Wall abbauen
+G_KEY_CAMERA,"<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, or the edge of the screen",<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder der Bildschirmrand
+G_KEY_CAMERA_DOES,look around,umschauen
+G_KEY_SPACE,<kbd>Space</kbd>,<kbd>Leertaste</kbd>
+G_KEY_SPACE_DOES,"jump to the last alarm, or home","zum letzten Alarm springen, sonst nach Hause"
+G_KEY_POINT,"<kbd>G</kbd>, then click","<kbd>G</kbd>, dann klicken"
+G_KEY_POINT_DOES,point at a place,auf einen Ort zeigen
+G_KEY_STICKER_DOES,"send a sticker, when you play together","einen Sticker schicken, wenn ihr zusammen spielt"
+G_KEY_FULL_DOES,full screen,Vollbild
+G_KEY_MUSIC_DOES,music on or off,Musik an oder aus
+G_KEY_HELP_DOES,how to play,So geht's
+G_KEY_PAUSE_DOES,"pause, or the menu when you play together","Pause, beim Zusammenspielen das Menü"
+G_RIOTS_NAV,Little or Big,Klein oder groß
+G_RIOTS_TITLE,Little or Big Riot?,Kleiner oder Großer Krawall?
+G_RIOTS_1,"The <b>{RIOT_SMALL}</b> is for getting started: {small_kinds:word} kinds of building, one of them at a time, and you see everything. The huts with boards on them are empty. Their sectors count all the same.","Der <b>Kleine Krawall</b> ist zum Reinkommen: {small_kinds:word} Sorten Gebäude, davon eine gleichzeitig, und du siehst alles. Die vernagelten Hütten sind leer. Ihre Sektoren zählen trotzdem."
+G_RIOTS_2,"The <b>{RIOT_BIG}</b> has all {kinds:word} kinds, {slots:word} at a time, and dust over the yard. You see the others only where your troops and sectors are looking. The dust is no excuse for your own room.","Im <b>Großen Krawall</b> gibt es alle {kinds:word} Sorten, {slots:word} davon gleichzeitig, und über dem Hof hängt Staub. Die anderen siehst du nur, wo deine Trupps und Sektoren hinschauen. Als Ausrede für dein Zimmer zählt der Staub nicht."
+G_DUST_ALT,Half of the yard lies in the dark dust. The Riot King leans in and says: I know that trick. Now here's mine.,Der halbe Hof liegt im dunklen Staub. Der Krawallkönig schaut herein und sagt: Den Trick kenne ich. Jetzt kommt meiner.
+G_FOES_NAV,Opponents,Gegner
+G_FOES_TITLE,Three opponents with bad manners,Drei Gegner mit schlechten Manieren
+G_FOES_LEAD,"None of them cheats. They build as fast as you do, and they see only what you would see in their place.","Keiner von ihnen schummelt. Sie bauen so schnell wie du und sehen nur, was du an ihrer Stelle auch sehen würdest."
+G_FOES_HOW,How to get him,So packst du ihn
+G_FOE_EASY,"Leave a troop at every flag you care about. As soon as more than a few stones fly, he runs.","Lass an jeder Flagge, die dir wichtig ist, einen Trupp stehen. Sobald mehr als ein paar Steine fliegen, haut er ab."
+G_FOE_MEDIUM,Stop his wave instead of running after it. Then his whole gang goes home for a break. That is when you set off.,"Halte seine Welle auf, statt ihr nachzulaufen. Danach geht seine ganze Bande nach Hause und macht Pause. Genau dann läufst du los."
+G_FOE_HARD,"He builds what beats your troops, so mix two kinds. And watch the flags at the edge: he sends somebody there while everybody else brawls in the middle.","Er baut, was deine Trupps schlägt, also misch zwei Sorten. Und behalte die Flaggen am Rand im Auge: Da schickt er jemanden hin, während in der Mitte alle raufen."
+G_FOES_ALT,"The choice before a match: your gang on the left, next to it the Crumb Thief, the Bin Bandit and the Riot King.","Die Auswahl vor einer Partie: links deine Bande, daneben Krümeldieb, Tonnenrocker und Krawallkönig."
+G_TOGETHER_NAV,Together,Zusammen
+G_TOGETHER_TITLE,Together it is louder,Zusammen ist es lauter
+G_TOGETHER_1,"Click <b>{TITLE_TOGETHER}</b> on the title and open a new room. You get a code of four letters. Tell it to your friends, or send them the link.","Klick im Titel auf <b>{TITLE_TOGETHER}</b> und mach einen neuen Raum auf. Du bekommst einen Code aus vier Buchstaben. Verrate ihn deinen Freunden, oder schick ihnen den Link."
+G_TOGETHER_2,"Two, three or four of you can play, everybody against everybody or two against two. The computer takes the free seats. If somebody's line breaks, it fills in until they are back.","Ihr könnt zu zweit, zu dritt oder zu viert spielen, jeder gegen jeden oder zwei gegen zwei. Freie Plätze nimmt der Computer. Fliegt jemand aus der Leitung, springt er so lange ein."
+G_TOGETHER_3,"Nobody types a name here. The game rolls one for you, something like <b>{NAME_A_0}{NAME_B_0}</b> or <b>{NAME_A_9}{NAME_B_23}</b>. And you talk with stickers:","Einen Namen tippt hier niemand. Das Spiel würfelt dir einen, so was wie <b>{NAME_A_0}{NAME_B_0}</b> oder <b>{NAME_A_9}{NAME_B_23}</b>. Und geredet wird mit Stickern:"
+G_ROOM_ALT,"A room with its code of four letters in large tiles, and two players on their seats.",Ein Raum mit seinem Code aus vier Buchstaben auf großen Kacheln und zwei Spielern auf ihren Plätzen.
+G_FOUR_ALT,"A match of four gangs: sectors in orange, blue, purple and green on the small map.","Eine Partie mit vier Banden: Auf der kleinen Karte liegen Sektoren in Orange, Blau, Lila und Grün."
+G_YARDS,"Two gangs play on a yard with {sectors_duel} sectors, three on one with {sectors_three}, and four share {sectors_four}.","Zwei Banden spielen auf einem Hof mit {sectors_duel} Sektoren, drei auf einem mit {sectors_three}, und vier teilen sich {sectors_four}."
+G_TRICKS_NAV,Tricks,Tricks
+G_TRICKS_TITLE,Granny's tricks,Omas Tricks
+G_TRICKS_LEAD,You didn't get these from her.,Die hast du nicht von ihr.
+G_TRICK_1,Start with what sticks to your headquarters. A flag in the middle of nowhere does not count yet.,"Hol dir zuerst, was an deinem Hauptquartier klebt. Eine Flagge mitten im Nirgendwo zählt noch nicht."
+G_TRICK_2,"Magnet Cranes are strong and slow. Send somebody along, or Tin Carts and Buggies will nibble them to bits.","Magnetkräne sind stark und lahm. Schick jemanden mit, sonst knabbern Blechkarren und Buggys sie an."
+G_TRICK_3,The Washer Catapult throws farther than it can see. A Scout Drone does the looking.,"Das Waschmaschinen-Katapult wirft weiter, als es gucken kann. Das Gucken übernimmt eine Spähdrohne."
+G_TRICK_4,Somebody keeps stealing the same flag? Put a Toaster Tower next to it. Hot toast is very convincing.,Dir wird ständig dieselbe Flagge geklaut? Stell einen Toaster-Turm daneben. Heißer Toast überzeugt jeden.
+G_TRICK_5,"When the alarm goes off, press space. You are there at once and see who is being cheeky.","Wenn es Alarm gibt, drück die Leertaste. Dann bist du sofort da und siehst, wer frech wird."
+G_TRICK_6,Are they all at your place? Then nobody is at theirs.,Sind alle bei dir? Dann ist bei denen keiner zu Hause.
+G_STUCK_NAV,Help!,Hilfe!
+G_STUCK_TITLE,"Help, it's stuck!","Hilfe, es klemmt!"
+G_STUCK_1_Q,It stutters.,Es ruckelt.
+G_STUCK_1,"The game takes its graphics down a notch by itself. If that is not enough, set them to low in the pause menu and close other tabs. Many laptops slow down on battery, so plug it in.","Das Spiel nimmt sich bei der Grafik von selbst zurück. Reicht das nicht, stell sie in der Pause auf niedrig und mach andere Tabs zu. Viele Laptops sind im Akkubetrieb langsamer, also ran ans Kabel."
+G_STUCK_2_Q,Loading takes for ever.,Das Laden dauert ewig.
+G_STUCK_2,"The first time it is some 120 MB. After that your browser only fetches what has changed. If the line breaks, it goes on from the same spot.","Beim ersten Mal sind es rund 120 MB. Danach holt dein Browser nur noch, was sich geändert hat. Reißt die Leitung ab, geht es an derselben Stelle weiter."
+G_STUCK_3_Q,I can't hear anything.,Ich höre nichts.
+G_STUCK_3,"Nobody can. Scrap Riot is getting new sounds, and until they are in, the yard is as quiet as on a Sunday morning at six.","Da bist du nicht allein. Scrap Riot bekommt neue Klänge, und bis die drin sind, ist es auf dem Hof so still wie sonntags um sechs."
+G_STUCK_4_Q,Does it run on a phone or tablet?,Läuft das auf dem Handy oder Tablet?
+G_STUCK_4,"No. You send your troops off with a right click, and fingers don't have one.","Nein. Trupps schickst du mit einem Rechtsklick los, und den hat kein Finger."
+G_STUCK_5_Q,Which browser do I need?,Welchen Browser brauche ich?
+G_STUCK_5,"An up-to-date Chrome, Edge or Firefox on a computer.","Einen aktuellen Chrome, Edge oder Firefox auf einem Computer."
+G_STUCK_6_Q,I have found a mistake!,Ich habe einen Fehler gefunden!
+G_STUCK_6,"Great! Tell us <a href=""{issues}"">on GitHub</a>, best with a picture. You have to be at least 13 to have an account there, so get a grown-up to help.","Stark! Erzähl uns <a href=""{issues}"">auf GitHub</a> davon, am besten mit Bild. Für ein Konto dort musst du mindestens 13 sein, also hol dir einen Erwachsenen dazu."
+G_END_TITLE,Enough reading!,Genug gelesen!
+G_END,The Crumb Thief has probably nicked three of your flags by now.,Der Krümeldieb hat dir inzwischen bestimmt schon drei Flaggen geklaut.
+G_WIN_ALT,The end of a match: You win! The Crumb Thief sees stars and has only half a cookie left.,Das Ende einer Partie: Gewonnen! Der Krümeldieb sieht Sternchen und hat nur noch einen halben Keks.
+G_FLOWN,Troops you have sent flying on this page:,So viele Trupps hast du auf dieser Seite weggeschossen:
+G_FOOTER_SOURCE,Source code,Quelltext
+G_FOOTER_LICENCE,"Free to share and change: <a href=""{licence}"">MIT licence</a>, with <a href=""{art}"">a few exceptions</a>.","Weitergeben und verändern erlaubt: <a href=""{licence}"">MIT-Lizenz</a>, mit <a href=""{art}"">ein paar Ausnahmen</a>."
+G_FOOTER_TEXTS,"A mistake in this guide? <a href=""{texts}"">Its texts are here.</a>","Ein Fehler in dieser Anleitung? <a href=""{texts}"">Hier stehen ihre Texte.</a>"
+G_IMPRINT,Imprint,Impressum
+G_ADULTS,For grown-ups,Für Erwachsene
+G_ADULTS_TITLE,For grown-ups,Für Erwachsene
+G_ADULTS_DESCRIPTION,"What parents and teachers should know about Scrap Riot: no accounts, no ads, no chat, what data is involved, and how to host it yourself.","Was Eltern und Lehrkräfte über Scrap Riot wissen sollten: keine Konten, keine Werbung, kein Chat, welche Daten anfallen und wie Sie es selbst betreiben."
+G_ADULTS_BACK,Back to the ruckus,Zurück zum Krawall
+G_ADULTS_LEAD,"Scrap Riot is a tactics game for children of about ten to twelve. A match lasts 10 to {match_minutes} minutes, so “just this one match” is an offer you can accept. Whoever plays alone can pause at any time.","Scrap Riot ist ein Taktikspiel für Kinder von etwa zehn bis zwölf Jahren. Eine Partie dauert 10 bis {match_minutes} Minuten, auf „nur noch diese eine“ können Sie sich also einlassen. Wer allein spielt, kann jederzeit anhalten."
+G_ADULTS_PLAY_TITLE,What happens in the game,Was im Spiel passiert
+G_ADULTS_PLAY,"The gangs brawl as in a cartoon. Whoever is hit too often flies out of the picture with little stars. There is no blood, nobody dies, and nobody is insulted either: the worst you will get is “Nyah nyah!”.","Die Banden raufen wie im Zeichentrickfilm. Wer zu oft getroffen wird, fliegt mit Sternchen aus dem Bild. Es gibt kein Blut, es stirbt niemand, und beleidigt wird auch keiner: Schlimmer als „Ätsch!“ wird es nicht."
+G_ADULTS_SAFE_TITLE,What it does without,Worauf es verzichtet
+G_ADULTS_SAFE,"There are no ads, there is nothing to buy, and there is no account. Players cannot write to each other. They have eight stickers and can point at places on the map. The game makes up their names. There is no list of open rooms: only those who know the code of four letters can come in.","Es gibt keine Werbung, nichts zu kaufen und kein Konto. Mitspieler können sich nichts schreiben. Sie haben acht Sticker und können auf Orte der Karte zeigen. Ihre Namen denkt sich das Spiel aus. Eine Liste offener Räume gibt es nicht: Hinein kommt nur, wer den Code aus vier Buchstaben kennt."
+G_ADULTS_DATA_TITLE,Data,Daten
+G_ADULTS_DATA_1,"<b>Playing alone</b>, everything is computed in the browser. <b>Playing together</b>, the match runs on the server that also hands out the game. It keeps no accounts, no names and no matches. It writes down only what goes wrong, without anybody's internet address. It holds that address in its memory while the connection lasts, and for up to a minute longer after a wrong code or a new room, so that nobody can try out codes without end.","<b>Allein gespielt</b> rechnet alles der Browser. <b>Zusammen gespielt</b> läuft die Partie auf dem Server, der auch das Spiel ausliefert. Er speichert keine Konten, keine Namen und keine Partien. Aufgeschrieben wird nur, was schiefgeht, und zwar ohne Internetadresse. Die hält er im Arbeitsspeicher, solange die Verbindung steht, und nach einem falschen Code oder einem neuen Raum bis zu eine Minute länger. So kann niemand endlos Codes durchprobieren."
+G_ADULTS_DATA_2,"The browser itself remembers the settings, which opponents were beaten, and up to 200 MB of unpacked pictures, so that the next start is quicker. Deleting the data of the website removes all of that. The game uses no cookies and loads nothing from other servers.","Der Browser selbst merkt sich die Einstellungen, welche Gegner schon besiegt sind und bis zu 200 MB ausgepackte Bilder, damit der nächste Start schneller geht. Wer die Websitedaten löscht, wird das alles los. Das Spiel setzt keine Cookies und lädt nichts von anderen Servern."
+G_ADULTS_DATA_3,"All this holds for the source code as it is. Somebody who hosts the game elsewhere may have put another web server in front of it that takes notes of its own. This guide is hosted by GitHub, which records the internet addresses of visitors for security: <a href=""https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"">GitHub's privacy statement</a>.","Das gilt für den Quelltext, wie er hier liegt. Wer das Spiel woanders betreibt, hat vielleicht einen weiteren Webserver davor, der selbst mitschreibt. Diese Anleitung liegt bei GitHub. Dort werden die Internetadressen der Besucher aus Sicherheitsgründen gespeichert: <a href=""https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"">Datenschutzerklärung von GitHub</a> (englisch)."
+G_ADULTS_HOST_TITLE,"For your school, your club or your living room","Für Schule, Verein oder Wohnzimmer"
+G_ADULTS_HOST,"You can run the game on a computer of your own, and then nothing leaves your network. With Docker it is one line:","Sie können das Spiel auf einem eigenen Rechner betreiben, dann verlässt nichts Ihr Netz. Mit Docker ist es eine Zeile:"
+G_ADULTS_HOST_MORE,"After that it is at <code>http://localhost:8080</code>. The rest is in the <a href=""{hosting}"">hosting guide</a>.","Danach läuft es unter <code>http://localhost:8080</code>. Alles Weitere steht in der <a href=""{hosting}"">Anleitung zum Hosten</a> (englisch)."
+G_ADULTS_MADE_TITLE,"Who made this, and how","Wer das gemacht hat, und wie"
+G_ADULTS_MADE,"Scrap Riot is a private project and open source. Code, maps, texts, models and pictures are under the MIT licence. Exceptions: the movements inside the figures (Meshy, only as part of the figures) and the typeface Fredoka (SIL Open Font License). A large part of the program, the models and the pictures was made with AI. <a href=""{ai}"">What exactly is written down here.</a>","Scrap Riot ist ein privates Projekt und quelloffen. Quelltext, Karten, Texte, Modelle und Bilder stehen unter der MIT-Lizenz. Ausgenommen sind die Bewegungen in den Figuren (Meshy, nur als Teil der Figuren) und die Schrift Fredoka (SIL Open Font License). Programm, Modelle und Bilder sind zu einem großen Teil mit KI entstanden. <a href=""{ai}"">Was genau, steht hier</a> (englisch)."
+G_ADULTS_CONTACT_TITLE,"Questions, mistakes, ideas","Fragen, Fehler, Ideen"
+G_ADULTS_CONTACT,"Please open <a href=""{issues}"">an issue on GitHub</a>. For a security problem there is <a href=""{security}"">a private way</a>.","Bitte schreiben Sie uns <a href=""{issues}"">auf GitHub</a>. Für Sicherheitslücken gibt es <a href=""{security}"">einen vertraulichen Weg</a>."
+G_LOST_TITLE,Nothing here,Hier liegt nichts
+G_LOST,Maybe the crows took it.,Vielleicht haben es die Krähen.
+G_NUMBERS,zero one two three four five six seven eight nine ten eleven twelve,null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf

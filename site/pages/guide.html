@@ -1,0 +1,205 @@
+<a class="skip" href="#what">{G_SKIP}</a>
+<header class="hero">
+	<nav class="languages">{{languages}}</nav>
+	<h1>{{logo}}</h1>
+	<p class="tagline">{TITLE_TAGLINE}</p>
+	<p class="lead">{G_LEAD}</p>
+	<p class="buttons">
+		<a class="button play" href="{play}">{G_PLAY}</a>
+		<a class="button go" href="#start">{G_READ}</a>
+	</p>
+	<p class="small">{G_SMALL}</p>
+	<div class="rascals">
+{{rascals}}
+	</div>
+</header>
+
+<nav class="bar" aria-label="{G_MENU}">
+	<ul>
+{{menu}}
+	</ul>
+	<a class="button play" href="{play}">{G_PLAY}</a>
+</nav>
+
+<main>
+<section id="what">
+	<h2>{G_WHAT_TITLE}</h2>
+	<div class="pair">
+		<div class="card">
+			<p>{G_WHAT_1}</p>
+			<p>{G_WHAT_2}</p>
+			<p>{G_WHAT_3}</p>
+		</div>
+		<figure>{{shot capture G_CAPTURE_ALT}}</figure>
+	</div>
+	<div class="pair turned">
+		<figure>{{shot everybody-out G_OUT_ALT}}<figcaption>{G_OUT_CAPTION}</figcaption></figure>
+		<div class="card">
+			<p>{G_WHAT_4}</p>
+		</div>
+	</div>
+</section>
+
+<section id="start">
+	<h2>{G_START_TITLE}</h2>
+	<p class="lead">{G_START_LEAD}</p>
+	<ol class="steps">
+{{steps}}
+	</ol>
+	<div class="pair">
+		<figure>{{shot granny G_GRANNY_ALT}}</figure>
+		<div class="card granny">
+			{{art coach}}
+			<h3>{G_GRANNY_TITLE}</h3>
+			<p>{G_GRANNY}</p>
+		</div>
+	</div>
+</section>
+
+<section id="supply">
+	<h2>{G_SUPPLY_TITLE}</h2>
+	<div class="pair">
+		<div class="card">
+			<p>{G_SUPPLY_1}</p>
+			<p>{G_SUPPLY_2}</p>
+			<p>{G_SUPPLY_3}</p>
+		</div>
+		<figure>{{shot supply G_SUPPLY_ALT}}</figure>
+	</div>
+	<div class="pair turned">
+		<figure>{{shot siege G_SIEGE_ALT}}</figure>
+		<div class="card">
+			<h3>{G_SIEGE_TITLE}</h3>
+			<p>{G_SIEGE}</p>
+		</div>
+	</div>
+</section>
+
+<section id="gangs">
+	<h2>{G_GANGS_TITLE}</h2>
+	<p class="lead">{G_GANGS_LEAD}</p>
+	<div class="posters four">
+{{gangs}}
+	</div>
+	<p class="lead">{G_GANGS_NOTE}</p>
+</section>
+
+<section id="buildings">
+	<h2>{G_BUILDINGS_TITLE}</h2>
+	<p class="lead">{G_BUILDINGS_LEAD}</p>
+	<div class="buildings">
+{{buildings}}
+		<article class="card building" id="hq">
+			<div class="on-tiles">{{art buildings/hq}}</div>
+			<div>
+				<h3>{BUILDING_HQ}</h3>
+				<p>{G_HQ}</p>
+				<h3 id="market">{BUILDING_MARKET}</h3>
+				<p>{G_MARKET}</p>
+			</div>
+			<div class="on-tiles">{{art buildings/market}}</div>
+		</article>
+	</div>
+	<div class="pair">
+		<div class="card">
+			<h3>{G_RING_TITLE}</h3>
+			<p>{G_RING}</p>
+			{{ring}}
+		</div>
+		<div>
+			<figure>{{shot chooser G_CHOOSER_ALT}}</figure>
+			<div class="card">
+				<p>{G_BUILDINGS_LEVELS}</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="troops">
+	<h2>{G_TROOPS_TITLE}</h2>
+	<p class="lead">{G_TROOPS_LEAD}</p>
+	<div class="troops">
+{{troops}}
+	</div>
+	<figure class="wide">{{shot brawl G_BRAWL_ALT}}<figcaption>{G_BRAWL_CAPTION}</figcaption></figure>
+</section>
+
+<section id="screen">
+	<h2>{G_SCREEN_TITLE}</h2>
+	<figure class="wide marked">{{shot screen G_SCREEN_ALT}}
+{{marks}}
+	</figure>
+	<ol class="card marks">
+{{marked}}
+	</ol>
+</section>
+
+<section id="keys">
+	<h2>{G_KEYS_TITLE}</h2>
+	<p class="lead">{G_KEYS_LEAD}</p>
+	<div class="key-groups">
+{{keys}}
+	</div>
+</section>
+
+<section id="riots">
+	<h2>{G_RIOTS_TITLE}</h2>
+	<div class="pair">
+		<div class="card">
+			<p>{G_RIOTS_1}</p>
+			<p>{G_RIOTS_2}</p>
+		</div>
+		<figure>{{shot dust G_DUST_ALT}}</figure>
+	</div>
+</section>
+
+<section id="foes">
+	<h2>{G_FOES_TITLE}</h2>
+	<p class="lead">{G_FOES_LEAD}</p>
+	<div class="posters three">
+{{foes}}
+	</div>
+	<figure class="wide">{{shot opponents G_FOES_ALT}}</figure>
+</section>
+
+<section id="together">
+	<h2>{G_TOGETHER_TITLE}</h2>
+	<div class="pair">
+		<div class="card">
+			<p>{G_TOGETHER_1}</p>
+			<p>{G_TOGETHER_2}</p>
+		</div>
+		<figure>{{shot room G_ROOM_ALT}}</figure>
+	</div>
+	<div class="card">
+		<p>{G_TOGETHER_3}</p>
+		<ul class="stickers">
+{{stickers}}
+		</ul>
+	</div>
+	<figure class="wide">{{shot four G_FOUR_ALT}}<figcaption>{G_YARDS}</figcaption></figure>
+</section>
+
+<section id="tricks">
+	<h2>{G_TRICKS_TITLE}</h2>
+	<p class="lead">{G_TRICKS_LEAD}</p>
+	<ol class="card tricks">
+{{tricks}}
+	</ol>
+</section>
+
+<section id="stuck">
+	<h2>{G_STUCK_TITLE}</h2>
+	<div class="troubles">
+{{troubles}}
+	</div>
+</section>
+
+<section class="end">
+	<h2>{G_END_TITLE}</h2>
+	<p class="lead">{G_END}</p>
+	<p class="buttons"><a class="button play" href="{play}">{G_PLAY}</a></p>
+	<figure class="wide">{{shot win G_WIN_ALT}}</figure>
+</section>
+</main>
+<p class="flown" role="status" hidden>{G_FLOWN} <b>0</b></p>
