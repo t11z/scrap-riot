@@ -188,6 +188,15 @@ body {
 	animation: none;
 }
 
+/* Who runs this server, if he has said so. */
+#imprint {
+	position: absolute;
+	right: 16px;
+	bottom: 14px;
+	color: #f3dfbd;
+	font: 600 0.9rem/1.4 system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	#logo {
 		animation: none;
@@ -278,6 +287,7 @@ body {
 			</div>
 			<div id="note" role="status"></div>
 			<div id="notice" role="alert"></div>
+			<a id="imprint" href="imprint" target="_blank" hidden></a>
 		</div>
 
 		<noscript>
@@ -378,22 +388,31 @@ const FILES = /*@FILES@*/ null;
 	const mover = document.getElementById('mover');
 	const note = document.getElementById('note');
 	const notice = document.getElementById('notice');
-	const german = (navigator.language || '').toLowerCase().startsWith('de');
-	const SAYS = german ? {
-		fetching: (got, all) => `Schrott wird angeliefert: ${got} von ${all} MB`,
-		building: 'Der Hof wird aufgebaut',
-		failed: 'Das Spiel konnte nicht starten.',
-		lost: 'Die Verbindung ist abgerissen.',
-		lacks: 'Diesem Browser fehlt: ',
-		again: 'Nochmal versuchen',
-	} : {
-		fetching: (got, all) => `Scrap is being delivered: ${got} of ${all} MB`,
-		building: 'Building the yard',
-		failed: 'The game could not start.',
-		lost: 'The connection was lost.',
-		lacks: 'This browser lacks: ',
-		again: 'Try again',
+	// The game's own texts are not here yet, so these few are in the page. One
+	// block for each language of the game.
+	const WORDS = {
+		en: {
+			fetching: (got, all) => `Scrap is being delivered: ${got} of ${all} MB`,
+			building: 'Building the yard',
+			failed: 'The game could not start.',
+			lost: 'The connection was lost.',
+			lacks: 'This browser lacks: ',
+			again: 'Try again',
+			imprint: 'Imprint & privacy',
+		},
+		de: {
+			fetching: (got, all) => `Schrott wird angeliefert: ${got} von ${all} MB`,
+			building: 'Der Hof wird aufgebaut',
+			failed: 'Das Spiel konnte nicht starten.',
+			lost: 'Die Verbindung ist abgerissen.',
+			lacks: 'Diesem Browser fehlt: ',
+			again: 'Nochmal versuchen',
+			imprint: 'Impressum & Datenschutz',
+		},
 	};
+	const ASKED = (new URLSearchParams(location.search).get('lang') || navigator.language || '').slice(0, 2).toLowerCase();
+	const SAYS = WORDS[ASKED] || WORDS.en;
+	document.documentElement.lang = WORDS[ASKED] ? ASKED : 'en';
 
 	// --- The bar ---
 	//
@@ -549,6 +568,20 @@ const FILES = /*@FILES@*/ null;
 		ready: lift,
 	};
 
+	// Whoever runs a server for shared matches can say who that is (see
+	// HOSTING.md). Then there is a page about it, and a link to it here and on
+	// the title (client/together/page_link.gd). A server that knows nothing
+	// answers too, with 204.
+	const asked = window.scrapRiotTogether === true ? fetch('imprint', { method: 'HEAD', signal: AbortSignal.timeout(4000) }).then((answer) => {
+		if (answer.status === 200) {
+			const link = document.getElementById('imprint');
+			window.scrapRiotImprint = link.href;
+			link.search = `lang=${document.documentElement.lang}`;
+			link.textContent = SAYS.imprint;
+			link.hidden = false;
+		}
+	}).catch(() => {}) : null;
+
 	// --- The files ---
 
 	// Without a secure connection, as from a server in the home network
@@ -703,7 +736,7 @@ const FILES = /*@FILES@*/ null;
 		return engine.init(FILES.engine);
 	});
 	const loaded = file('game').then((data) => engine.preloadFile(data, PACK));
-	Promise.all([started, loaded]).then(() => {
+	Promise.all([started, loaded, asked]).then(() => {
 		// This holds the page for a while.
 		look(Math.max(rest * 0.4, 1));
 		return engine.start({ args: ['--main-pack', PACK].concat(GODOT_CONFIG.args) });

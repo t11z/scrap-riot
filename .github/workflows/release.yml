@@ -1,0 +1,30 @@
+# Keeps a pull request open with the next version and its changelog, made from
+# the titles of what was merged since the last one. Merging it makes the release.
+# See "Releases" in docs/DEVELOPMENT.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Next version
+    # A fork has no releases of its own.
+    if: github.repository == 't11z/scrap-riot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      # Its settings are in release-please-config.json.
+      - uses: googleapis/release-please-action@v5

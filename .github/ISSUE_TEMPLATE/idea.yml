@@ -1,0 +1,30 @@
+name: Idea
+description: Something the game should have, or should do differently
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good ideas are often small. Deutsch ist auch willkommen.
+
+        What the game wants to be is in [CONTRIBUTING.md](https://github.com/t11z/scrap-riot/blob/main/CONTRIBUTING.md#what-fits-the-game-and-what-does-not): a cartoon brawl for children of ten to twelve, without chat, accounts or personal data.
+  - type: textarea
+    id: when
+    attributes:
+      label: What were you missing, and when?
+      description: Tell us about the moment in the match, not only about the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you help?
+      options:
+        - label: I would like to build it myself
+        - label: I would try it out

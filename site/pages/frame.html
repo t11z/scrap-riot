@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{lang}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{title}</title>
+	<meta name="description" content="{description}">
+	<meta name="theme-color" content="#2b2118">
+	<link rel="canonical" href="{home}{lang}/{path}">
+	{{alternates}}
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Scrap Riot">
+	<meta property="og:title" content="{title}">
+	<meta property="og:description" content="{description}">
+	<meta property="og:url" content="{home}{lang}/{path}">
+	<meta property="og:image" content="{home}look/share.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="{base}look/icon.png">
+	<link rel="preload" href="{base}look/fredoka.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="{base}look/page.css">
+	<link rel="stylesheet" href="{base}look/guide.css">
+	<script src="{base}look/guide.js" defer></script>
+</head>
+<body class="{kind}">
+<!-- content -->
+<footer>
+	<p class="links">
+		<a href="{base}{lang}/grown-ups/">{G_ADULTS}</a>
+		{{imprint_link}}
+		<a href="{repo}">{G_FOOTER_SOURCE}</a>
+		{{languages}}
+	</p>
+	<p>{G_FOOTER_LICENCE}</p>
+	<p>{G_FOOTER_TEXTS}</p>
+</footer>
+</body>
+</html>

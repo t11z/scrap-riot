@@ -2,7 +2,8 @@ class_name Notices
 extends RefCounted
 ## The licences of the work of others inside the game: the engine, what the
 ## engine is made of, and the typeface. They ask to be passed on with every
-## copy, so a button on the title shows them.
+## copy, so a button on the title shows them. The first line says which version
+## of the game this is, for whoever reports a mistake.
 
 const TYPEFACE := "res://assets/fonts/OFL.txt"
 
@@ -11,7 +12,7 @@ const TYPEFACE := "res://assets/fonts/OFL.txt"
 ## fits the version that is running.
 static func text() -> String:
 	var out: PackedStringArray = [
-		"SCRAP RIOT",
+		"SCRAP RIOT %s" % ProjectSettings.get_setting("application/config/version"),
 		"",
 		"The game is made with the Godot Engine and set in the typeface Fredoka.",
 		"Their licences follow, and those of everything inside the engine.",

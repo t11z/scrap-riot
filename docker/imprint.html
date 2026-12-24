@@ -1,0 +1,96 @@
+{{- /*
+	Who runs this server, and what the game keeps of its visitors. The web
+	server fills it in from the IMPRINT_ settings (see HOSTING.md) and only
+	hands it out when they say who that is (docker/Caddyfile). It looks like the
+	guide for players, because both use site/look/page.css.
+
+	/imprint?lang=de and ?lang=en choose the language. Without that it is the
+	one the browser would rather have, and English if it wants neither. Both
+	anchors, #datenschutz and #privacy, work in either language.
+
+	What it says about data has to stay true. Whoever changes what the server
+	or the browser keeps changes it here, and in site/guide.csv under
+	G_ADULTS_DATA.
+*/ -}}
+{{- define "linked"}}{{regexReplaceAll "https?://[^ ]*[^ .,;)]" (. | trim | html) "<a href=\"${0}\">${0}</a>"}}{{end -}}
+{{- define "lines"}}{{range $i, $line := splitList "|" .}}{{if $i}}<br>{{end}}{{template "linked" $line}}{{end}}{{end -}}
+{{- define "paragraphs"}}{{range splitList "|" .}}{{if trim .}}<p>{{template "linked" .}}</p>{{end}}{{end}}{{end -}}
+{{- define "languages"}}<a href="?lang=en" lang="en" hreflang="en"{{if not .}} aria-current="true"{{end}}>English</a> <a href="?lang=de" lang="de" hreflang="de"{{if .}} aria-current="true"{{end}}>Deutsch</a>{{end -}}
+{{- $email := env "IMPRINT_EMAIL" | trim | html -}}
+{{- $contact := env "IMPRINT_CONTACT" | trim -}}
+{{- $asked := regexFind "^(de|en)$" (.Req.URL.Query.Get "lang") -}}
+{{- $wanted := regexFind "(^|[, ])(de|en)\\b" (.Req.Header.Get "Accept-Language" | lower) -}}
+{{- $de := hasSuffix "de" (or $asked $wanted "en") -}}
+<!DOCTYPE html>
+<html lang="{{if $de}}de{{else}}en{{end}}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{if $de}}Impressum und Datenschutz{{else}}Imprint and privacy{{end}} · Scrap Riot</title>
+	<meta name="robots" content="noindex, noarchive">
+	<meta name="theme-color" content="#2b2118">
+	<link rel="icon" href="look/icon.png">
+	<link rel="preload" href="look/fredoka.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="look/page.css">
+</head>
+<body>
+<header class="top">
+	<a href="./"><img class="logo" src="look/logo.webp" width="800" height="655" alt="Scrap Riot"></a>
+	<nav class="languages">{{template "languages" $de}}</nav>
+</header>
+<main class="narrow">
+	<h1>{{if $de}}Impressum{{else}}Imprint{{end}}</h1>
+	<div class="card">
+		<p>{{env "IMPRINT_NAME" | trim | html}}<br>{{template "lines" env "IMPRINT_ADDRESS"}}</p>
+		<p>{{if $de}}E-Mail{{else}}E-mail{{end}}: <a href="mailto:{{$email}}">{{$email}}</a>
+		{{- if hasPrefix "http" $contact}}<br>{{if $de}}Kontakt{{else}}Contact{{end}}: {{template "linked" $contact}}
+		{{- else if $contact}}<br>{{if $de}}Telefon{{else}}Phone{{end}}: <a href="tel:{{regexReplaceAll "\\(0\\)|[^0-9+]" $contact ""}}">{{html $contact}}</a>
+		{{- end}}</p>
+		{{if $de}}{{template "paragraphs" env "IMPRINT_MORE_DE"}}{{else}}{{template "paragraphs" env "IMPRINT_MORE_EN"}}{{end}}
+	</div>
+	{{- if $de}}
+	<h2 id="privacy"><span id="datenschutz">Datenschutz</span></h2>
+	<p class="lead">Kurz gesagt: Das Spiel fragt nicht, wer du bist. Es gibt keine Konten, keine Werbung, keine Zählprogramme und keine Cookies.</p>
+	<div class="card">
+		<h3>Wenn du die Seite öffnest</h3>
+		<p>Dein Browser schickt seine Internetadresse mit, sonst wüsste der Server nicht, wohin mit dem Spiel. Das Spiel schreibt sie nicht auf. Es notiert nur, was schiefgeht, und lässt die Adresse dabei weg.</p>
+		<h3>Wenn du mit anderen spielst</h3>
+		<p>Dann rechnet der Server eure Partie. Solange es den Raum gibt, hat er im Arbeitsspeicher, was dazugehört: gewürfelte Namen, die Banden und was auf dem Hof passiert. Schreiben kann niemand, es gibt nur Sticker. Spätestens fünf Minuten nachdem alle gegangen sind, ist der Raum vergessen.</p>
+		<p>Damit niemand so lange Codes ausprobiert, bis er in einem fremden Raum steht, zählt der Server mit. Dafür rechnet er aus der Internetadresse eine Zahl. Die vergisst er, sobald die Verbindung endet, nach einem falschen Code oder einem neuen Raum spätestens eine Minute danach.</p>
+		<h3>Was dein Browser sich merkt</h3>
+		<p>Auf deinem eigenen Computer liegen deine Einstellungen, die Gegner, die du schon geschlagen hast, dein gewürfelter Name und bis zu 200 MB ausgepackte Bilder, damit der nächste Start schneller geht. Dazu kommt dein Platz im Raum, bis du den Tab schließt. Der Server bekommt nur zu sehen, was er für eine gemeinsame Partie braucht: Name, Bande und Platz. Lösch im Browser die Daten dieser Website, und alles ist weg.</p>
+		<h3>Das Kleingedruckte für Erwachsene</h3>
+		<p>Verantwortlich ist, wer oben im Impressum steht. Die Internetadresse wird verarbeitet, um die Seite auszuliefern und die Räume zu schützen (berechtigtes Interesse, Art. 6 Abs. 1 Buchst. f DSGVO). Was der Browser speichert, braucht das Spiel, um so zu laufen, wie es eingestellt wurde (§ 25 Abs. 2 Nr. 2 TDDDG). Das Spiel gibt nichts weiter und lädt nichts von anderen Servern.</p>
+		{{template "paragraphs" env "IMPRINT_PRIVACY_DE"}}
+		<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch, und Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Weil der Server nichts aufhebt, was zu einer Person gehört, wird er auf eine Frage danach selten etwas zu antworten haben.</p>
+	</div>
+	{{- else}}
+	<h2 id="privacy"><span id="datenschutz">Privacy</span></h2>
+	<p class="lead">In short: the game does not ask who you are. There are no accounts, no ads, no trackers and no cookies.</p>
+	<div class="card">
+		<h3>When you open the page</h3>
+		<p>Your browser sends its internet address along, or the server would not know where to send the game. The game does not write it down. It only notes what goes wrong, and leaves the address out.</p>
+		<h3>When you play with others</h3>
+		<p>Then the server runs your match. As long as the room exists, its memory holds what belongs to it: rolled names, the gangs, and what happens on the yard. Nobody can write anything, there are only stickers. Five minutes after everybody has left, at the latest, the room is forgotten.</p>
+		<p>So that nobody tries out codes until he stands in somebody else's room, the server keeps count. For that it turns the internet address into a number. It forgets that number when the connection ends, and after a wrong code or a new room within a minute.</p>
+		<h3>What your browser remembers</h3>
+		<p>Your own computer keeps your settings, the opponents you have beaten, your rolled name, and up to 200 MB of unpacked pictures, so that the next start is quicker. Until you close the tab, it also knows your seat in the room. The server only gets to see what it needs for a match with others: name, gang and seat. Delete the data of this website in your browser, and all of it is gone.</p>
+		<h3>The small print for grown-ups</h3>
+		<p>Whoever is named in the imprint above is responsible. The internet address is processed to deliver the page and to protect the rooms (legitimate interest, Art. 6(1)(f) GDPR). The game needs what the browser stores to run the way it was set up (Sec. 25(2) no. 2 of the German TDDDG). It passes nothing on and loads nothing from other servers.</p>
+		{{template "paragraphs" env "IMPRINT_PRIVACY_EN"}}
+		<p>You have the right to access, rectification, erasure, restriction of processing and objection, and you can complain to a data protection authority. As the server keeps nothing that belongs to a person, it will rarely have anything to tell when asked.</p>
+	</div>
+	{{- end}}
+	<p class="buttons"><a class="button play" href="./">{{if $de}}Zum Spiel{{else}}Back to the game{{end}}</a></p>
+</main>
+<footer>
+	<p class="links">
+		{{- if hasPrefix "http" $contact}}
+		<a href="{{html $contact}}">{{if $de}}Kontakt{{else}}Contact{{end}}</a>
+		{{- end}}
+		<a href="https://github.com/t11z/scrap-riot">{{if $de}}Quelltext{{else}}Source code{{end}}</a>
+		{{template "languages" $de}}
+	</p>
+</footer>
+</body>
+</html>

@@ -45,8 +45,13 @@ const ROOT = resolve(opt.dir || join(HOME, 'export', 'web'));
 const TYPES = {
 	'.html': 'text/html; charset=utf-8',
 	'.js': 'text/javascript; charset=utf-8',
+	'.css': 'text/css; charset=utf-8',
 	'.png': 'image/png',
+	'.jpg': 'image/jpeg',
+	'.webp': 'image/webp',
 	'.avif': 'image/avif',
+	'.svg': 'image/svg+xml',
+	'.ttf': 'font/ttf',
 	'.wasm': 'application/wasm',
 	'.ogg': 'audio/ogg',
 };
@@ -94,6 +99,13 @@ async function answer(request, response) {
 			console.log(`${(performance.now() / 1000).toFixed(2).padStart(8)} ${status} ${String(bytes).padStart(9)} ${path}`);
 		}
 	};
+	if (path === '/imprint' && request.method === 'HEAD') {
+		// The page asks who runs this server (tools/web/shell.html). Nobody
+		// has said so.
+		response.writeHead(204).end();
+		say(204, 0);
+		return;
+	}
 	const inside = file.startsWith(ROOT + sep);
 	if (!inside || !['GET', 'HEAD'].includes(request.method) || !(await stat(file).catch(() => null))?.isFile()) {
 		response.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }).end('not here');

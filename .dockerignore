@@ -4,4 +4,6 @@
 !game
 !assets/pictures
 !tools/web
+!site/look
+!site/pictures/logo.webp
 game/.godot

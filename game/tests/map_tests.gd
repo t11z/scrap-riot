@@ -244,7 +244,7 @@ func test_every_lineup_has_its_yard() -> void:
 		check(m.gang_count == Lineup.seats(which) and Lineup.sides(which).size() == m.gang_count, "%s: a seat and a side for each of its gangs" % Lineup.KEYS[which])
 		for part: String in ["_light.res", "_litter.res", "_small.webp", "_ctrl.png", "_sectors.png"]:
 			check(ResourceLoader.exists("res://maps/" + name + part), "%s has its %s" % [name, part])
-		for lang: String in ["de", "en"]:
+		for lang in GameSettings.LANGUAGES:
 			var texts := load("res://i18n/together.%s.translation" % lang) as Translation
 			check(not String(texts.get_message(Lineup.text(which))).is_empty(), "%s has a name in %s" % [Lineup.KEYS[which], lang])
 		check(Lineup.parse(Lineup.KEYS[which], -1) == which, "and its word leads to it")

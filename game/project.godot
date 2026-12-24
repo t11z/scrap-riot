@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Scrap Riot"
 config/description="Junkyard gangs fight over sectors. A self-hostable real-time tactics game for the browser."
-config/version="0.1.0"
+config/version="0.1.0" ; x-release-please-version
 config/icon="res://assets/ui/icon.png"
 run/main_scene="res://client/main.tscn"
 run/main_scene.dedicated_server="res://server/server.tscn"

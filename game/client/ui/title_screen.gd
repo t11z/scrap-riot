@@ -18,6 +18,8 @@ var _how: StickerButton
 var _lang: StickerButton
 var _graphics: StickerButton
 var _notices: StickerButton
+## Only there where somebody has said who runs the server.
+var _imprint: StickerButton
 var _effects: VolumeBar
 var _music: VolumeBar
 var _time := 0.0
@@ -66,6 +68,11 @@ func _init(with_others: bool) -> void:
 	_notices = StickerButton.new("TITLE_NOTICES", UiKit.PAPER, 18)
 	_notices.pressed.connect(func() -> void: Notices.open())
 	add_child(_notices)
+	var imprint := PageLink.imprint()
+	_imprint = StickerButton.new("TITLE_IMPRINT", UiKit.PAPER, 18)
+	_imprint.pressed.connect(func() -> void: PageLink.open("%s?lang=%s" % [imprint, TranslationServer.get_locale().left(2)]))
+	_imprint.visible = imprint != ""
+	add_child(_imprint)
 	_effects = VolumeBar.new(false, false)
 	add_child(_effects)
 	_music = VolumeBar.new(true, false)
@@ -110,6 +117,8 @@ func _layout() -> void:
 		x += button.size.x + 20.0
 	_notices.reset_size()
 	_notices.position = s - _notices.size - Vector2(16.0, 14.0)
+	_imprint.reset_size()
+	_imprint.position = Vector2(16.0, _notices.position.y)
 	_effects.position = Vector2(s.x - _effects.size.x - 16.0, 14.0)
 	_music.position = _effects.position + Vector2(0.0, _effects.size.y + 12.0)
 

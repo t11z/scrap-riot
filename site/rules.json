@@ -1,0 +1,246 @@
+{
+	"about": "Written by game/tools/tell_rules.gd, nothing to change by hand.",
+	"numbers": {
+		"match_minutes": 15,
+		"overtime_minutes": 2,
+		"build_seconds": 20,
+		"troops": 12,
+		"first_troops": 3,
+		"flag_seconds": 5,
+		"hq_seconds": 15,
+		"lives": 2,
+		"fresh_troops": 4,
+		"cut_times": 2,
+		"siege_seconds": 60,
+		"swap_seconds": 30,
+		"slots": 2,
+		"rest_seconds": 60,
+		"turbo_seconds": 6,
+		"short_seconds": 5,
+		"mark_seconds": 10,
+		"plans": 3,
+		"pings": 3
+	},
+	"doctrines": [
+		{
+			"key": "masse",
+			"beats": [
+				"mobil",
+				"technik"
+			],
+			"in_little_riot": true
+		},
+		{
+			"key": "mobil",
+			"beats": [
+				"technik",
+				"sicht"
+			],
+			"in_little_riot": false
+		},
+		{
+			"key": "technik",
+			"beats": [
+				"sicht",
+				"festung"
+			],
+			"in_little_riot": true
+		},
+		{
+			"key": "sicht",
+			"beats": [
+				"masse",
+				"festung"
+			],
+			"in_little_riot": false
+		},
+		{
+			"key": "festung",
+			"beats": [
+				"masse",
+				"mobil"
+			],
+			"in_little_riot": true
+		}
+	],
+	"troops": [
+		{
+			"key": "rabauken",
+			"doctrine": "",
+			"level": 0,
+			"strong": [
+				"dosenwerfer",
+				"stoersender"
+			],
+			"helps": [],
+			"weak": [
+				"blechkarren",
+				"buggy"
+			]
+		},
+		{
+			"key": "blechkarren",
+			"doctrine": "masse",
+			"level": 1,
+			"strong": [
+				"rabauken",
+				"buggy",
+				"magnetkran"
+			],
+			"helps": [],
+			"weak": [
+				"dosenwerfer",
+				"toasterturm"
+			]
+		},
+		{
+			"key": "dosenwerfer",
+			"doctrine": "masse",
+			"level": 2,
+			"strong": [
+				"blechkarren",
+				"rollbrett"
+			],
+			"helps": [],
+			"weak": [
+				"rabauken",
+				"magnetkran",
+				"katapult"
+			]
+		},
+		{
+			"key": "buggy",
+			"doctrine": "mobil",
+			"level": 1,
+			"strong": [
+				"rabauken",
+				"magnetkran",
+				"katapult"
+			],
+			"helps": [],
+			"weak": [
+				"blechkarren",
+				"toasterturm"
+			]
+		},
+		{
+			"key": "rollbrett",
+			"doctrine": "mobil",
+			"level": 2,
+			"strong": [
+				"magnetkran",
+				"katapult",
+				"stoersender"
+			],
+			"helps": [],
+			"weak": [
+				"dosenwerfer",
+				"toasterturm"
+			]
+		},
+		{
+			"key": "stoersender",
+			"doctrine": "technik",
+			"level": 2,
+			"strong": [],
+			"helps": [
+				"katapult",
+				"toasterturm"
+			],
+			"weak": [
+				"rabauken",
+				"rollbrett"
+			]
+		},
+		{
+			"key": "magnetkran",
+			"doctrine": "technik",
+			"level": 1,
+			"strong": [
+				"toasterturm",
+				"reifenwall",
+				"dosenwerfer"
+			],
+			"helps": [],
+			"weak": [
+				"blechkarren",
+				"buggy",
+				"rollbrett"
+			]
+		},
+		{
+			"key": "drohne",
+			"doctrine": "sicht",
+			"level": 2,
+			"strong": [],
+			"helps": [],
+			"weak": []
+		},
+		{
+			"key": "katapult",
+			"doctrine": "sicht",
+			"level": 1,
+			"strong": [
+				"toasterturm",
+				"reifenwall",
+				"dosenwerfer"
+			],
+			"helps": [],
+			"weak": [
+				"buggy",
+				"rollbrett"
+			]
+		},
+		{
+			"key": "reifenwall",
+			"doctrine": "festung",
+			"level": 2,
+			"strong": [],
+			"helps": [
+				"blechkarren",
+				"buggy"
+			],
+			"weak": [
+				"magnetkran",
+				"katapult"
+			]
+		},
+		{
+			"key": "toasterturm",
+			"doctrine": "festung",
+			"level": 1,
+			"strong": [
+				"blechkarren",
+				"buggy",
+				"rollbrett"
+			],
+			"helps": [],
+			"weak": [
+				"magnetkran",
+				"katapult"
+			]
+		}
+	],
+	"yards": [
+		{
+			"key": "duel",
+			"gangs": 2,
+			"sectors": 13
+		},
+		{
+			"key": "three",
+			"gangs": 3,
+			"sectors": 19
+		},
+		{
+			"key": "four",
+			"gangs": 4,
+			"sectors": 17
+		},
+		{
+			"key": "teams",
+			"gangs": 4,
+			"sectors": 17
+		}
+	]
+}

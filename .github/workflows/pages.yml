@@ -1,0 +1,61 @@
+# Publishes the guide for players, https://t11z.github.io/scrap-riot/, with every
+# change on main. For a pull request it only sees whether the guide can be built:
+# that stops when a text is missing in one language or a link leads nowhere.
+name: Guide
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'game/i18n/**'
+      - '**.md'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One after the other, and what has begun to publish is not interrupted.
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build it
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: node site/build.mjs
+        env:
+          # Where it says who runs the website: a variable of the repository, so
+          # that no fork points to somebody it has nothing to do with.
+          IMPRINT_URL: ${{ vars.IMPRINT_URL }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+
+  publish:
+    name: Publish it
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

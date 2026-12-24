@@ -215,7 +215,7 @@ func test_view_a_level_chosen_by_hand_is_left_alone() -> void:
 	check(GameSettings.quality == Quality.AUTO and a.level == 1, "and it goes on from there")
 	AutoScale.one = null
 	_leave(a)
-	for lang: String in ["de", "en"]:
+	for lang in GameSettings.LANGUAGES:
 		var texts := load("res://i18n/strings.%s.translation" % lang) as Translation
 		for key: String in ["AUTO_HIGH", "AUTO_MEDIUM", "AUTO_LOW", "HIGH", "MEDIUM", "LOW"]:
 			check(not String(texts.get_message("GRAPHICS_" + key)).is_empty(), "%s in %s" % [key, lang])
@@ -383,7 +383,7 @@ func test_view_the_end_ranks_those_who_are_out_last() -> void:
 	bar = GangBar.new(w, 0)
 	var won: Array = bar.places(w, 2).map(func(place: Dictionary) -> String: return "%d%s" % [place["gang"], " won" if place["won"] else ""])
 	check(str(won) == str(["2 won", "3 won", "0", "1"]), "both partners come first and wear the crown: %s" % [won])
-	for lang: String in ["de", "en"]:
+	for lang in GameSettings.LANGUAGES:
 		var texts := load("res://i18n/together.%s.translation" % lang) as Translation
 		for key: String in load("res://client/main.gd").TOLD_OF_TEAMS:
 			check(not String(texts.get_message(key)).is_empty(), "%s in %s" % [key, lang])
@@ -481,7 +481,7 @@ func test_view_the_onlooker_forgets_what_is_long_over() -> void:
 
 func test_view_every_lineup_fits_its_tile() -> void:
 	var s := LineupSwitch.new()
-	for lang: String in ["de", "en"]:
+	for lang in GameSettings.LANGUAGES:
 		var texts := load("res://i18n/together.%s.translation" % lang) as Translation
 		for which in Lineup.COUNT:
 			var name := String(texts.get_message(Lineup.text(which)))
@@ -640,7 +640,7 @@ func test_view_every_building_has_a_name_and_a_sign() -> void:
 	kinds.append(SimDefs.SECTOR_CLOSED)
 	var signs := load(UiKit.BUILDINGS_PATH) as Texture2D
 	check(signs != null and signs.get_width() == signs.get_height() * kinds.size(), "one sign per kind of sector")
-	for lang: String in ["de", "en"]:
+	for lang in GameSettings.LANGUAGES:
 		var texts := load("res://i18n/strings.%s.translation" % lang) as Translation
 		for kind in kinds:
 			check(BuildingSigns.NAMES.has(kind), "a name for kind %d" % kind)
@@ -661,7 +661,7 @@ func test_view_every_doctrine_is_told_in_both_languages() -> void:
 			check((other in DoctrineLook.beaten_by(d)) == SimDefs.beats(other, d), "%d loses to %d as in the rules" % [d, other])
 	for u in SimDefs.units():
 		keys.append_array([String(u.name_key), String(u.name_key) + "_HINT"])
-	for lang: String in ["de", "en"]:
+	for lang in GameSettings.LANGUAGES:
 		var texts := load("res://i18n/strings.%s.translation" % lang) as Translation
 		for key in keys:
 			check(not String(texts.get_message(key)).is_empty(), "%s in %s" % [key, lang])
@@ -783,6 +783,7 @@ func test_view_every_large_texture_has_a_picture_for_the_browser() -> void:
 
 func test_view_the_licences_of_others_are_passed_on() -> void:
 	var text := Notices.text()
+	check(text.begins_with("SCRAP RIOT 0."), "which version this is, for whoever reports a mistake: %s" % text.get_slice("\n", 0))
 	check(text.contains("Godot Engine contributors"), "the engine's licence")
 	check(text.contains("The Fredoka Project Authors") and text.contains("SIL OPEN FONT LICENSE"), "the typeface's licence")
 	for name: String in Engine.get_license_info():

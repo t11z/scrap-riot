@@ -1,0 +1,28 @@
+# The title of a pull request becomes the commit on main and the line in the
+# changelog, so it has to follow Conventional Commits (see CONTRIBUTING.md).
+name: Title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: title-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: Title of the pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|docs|test|refactor|build|ci|chore|revert)(\([a-z0-9 ,/_-]+\))?!?: [^ ]'
+          if [[ ! $TITLE =~ $pattern ]]; then
+            echo '::error::The title has to begin like "feat: let the drone look further" or "fix: keep the arrow on small screens". CONTRIBUTING.md has the other words. Change it here, no new commit needed.'
+            exit 1
+          fi

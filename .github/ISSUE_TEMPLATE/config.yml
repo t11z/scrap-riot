@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How do I play this? · Wie geht das?
+    url: https://t11z.github.io/scrap-riot/
+    about: The guide for players, in English and German. It also helps when something does not work.
+  - name: Security problem
+    url: https://github.com/t11z/scrap-riot/security/advisories/new
+    about: Please report it here, where only the maintainers can read it.

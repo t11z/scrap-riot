@@ -1,0 +1,32 @@
+name: Translation
+description: A wrong, clumsy or missing text, or a whole new language
+labels: [translation]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A text is wrong or sounds odd
+        - A text does not fit into its place
+        - I would like to bring a new language
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Which language?
+      placeholder: German
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The text
+      description: What does it say, where, and what should it say? For a new language, tell us whether you would translate the guide for players as well.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        The texts are in [game/i18n](https://github.com/t11z/scrap-riot/tree/main/game/i18n) and [site/guide.csv](https://github.com/t11z/scrap-riot/blob/main/site/guide.csv), one column for each language. You can also change them there and open a pull request.
