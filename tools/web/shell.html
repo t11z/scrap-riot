@@ -5,12 +5,25 @@
 	the result to game/web/shell.html, which is what the export uses.
 	tools/web/build.mjs then puts the files of the game beside the page and
 	their names into it.
+
+	The og: lines are what chats and forums show when somebody shares the link,
+	also the one into a room. They want the full address of the picture, and
+	the page does not know where it is hosted, so it takes the one of the guide.
+	The browsers of players do not load it.
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>$GODOT_PROJECT_NAME</title>
+		<meta name="description" content="Raccoons, crows, rats and opossums brawl over a junkyard. A tactics game for one to four players, free and without an account.">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="$GODOT_PROJECT_NAME">
+		<meta property="og:description" content="Raccoons, crows, rats and opossums brawl over a junkyard. A tactics game for one to four players, free and without an account.">
+		<meta property="og:image" content="https://t11z.github.io/scrap-riot/look/share.jpg">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta name="twitter:card" content="summary_large_image">
 		<style>
 html, body, #canvas {
 	margin: 0;
