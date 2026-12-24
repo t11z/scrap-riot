@@ -8,7 +8,7 @@
 # Building fetches some 150 MB of Godot. Tried on amd64 and arm64.
 
 # --- Godot, for the computer that builds ---------------------------------------
-FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS godot
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS godot
 ARG BUILDARCH
 COPY docker/fetch_godot.mjs /opt/
 RUN node /opt/fetch_godot.mjs /usr/local/bin /root/.local/share/godot/export_templates/4.7.2.stable "$BUILDARCH"
