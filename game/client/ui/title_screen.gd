@@ -118,7 +118,7 @@ func _layout() -> void:
 	_notices.reset_size()
 	_notices.position = s - _notices.size - Vector2(16.0, 14.0)
 	_imprint.reset_size()
-	_imprint.position = _notices.position - Vector2(_imprint.size.x + 14.0, 0.0)
+	_imprint.position = Vector2(16.0, _notices.position.y)
 	_effects.position = Vector2(s.x - _effects.size.x - 16.0, 14.0)
 	_music.position = _effects.position + Vector2(0.0, _effects.size.y + 12.0)
 
