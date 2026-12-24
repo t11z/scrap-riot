@@ -12,6 +12,8 @@
 //                  godot on the path)
 //   --mbit N       send no more than this many megabits a second, all files
 //                  together: what a slow line feels like
+//   --declare      say of a packed file that it is packed, so that the browser
+//                  unpacks it on the way. Some hosts do that, itch.io among them
 //   --log          print every request, how it was answered and how much went
 //                  out. A browser that takes a file from its own store does
 //                  not ask, so a second visit should show the page alone
@@ -26,13 +28,14 @@ import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
-const opt = { dir: '', port: 8060, host: '127.0.0.1', server: 0, together: false, mbit: 0, log: false };
+const opt = { dir: '', port: 8060, host: '127.0.0.1', server: 0, together: false, mbit: 0, declare: false, log: false };
 for (let i = 0; i < args.length; i++) {
 	if (args[i] === '--port') opt.port = Number(args[++i]);
 	else if (args[i] === '--host') opt.host = args[++i];
 	else if (args[i] === '--server') opt.server = Number(args[++i]);
 	else if (args[i] === '--together') opt.together = true;
 	else if (args[i] === '--mbit') opt.mbit = Number(args[++i]);
+	else if (args[i] === '--declare') opt.declare = true;
 	else if (args[i] === '--log') opt.log = true;
 	else opt.dir = args[i];
 }
@@ -109,6 +112,9 @@ async function answer(request, response) {
 		'X-Content-Type-Options': 'nosniff',
 		ETag: tag,
 	};
+	if (opt.declare && data[0] === 0x1f && data[1] === 0x8b) {
+		head['Content-Encoding'] = 'gzip';
+	}
 	if (request.headers['if-none-match'] === tag) {
 		response.writeHead(304, head).end();
 		say(304, 0);
