@@ -479,6 +479,8 @@ write('404.html', render(read('pages/lost.html'), { ...door, kind: 'lost', base:
 
 // --- Does it all fit together? ------------------------------------------------
 
+const there = (path) => existsSync(join(OUT, /(^|\/)\.?$/.test(path) ? join(path, 'index.html') : path));
+
 for (const key of own.keys())
 	if (!used.has(key)) problems.push(`guide.csv: no page says ${key}`);
 for (const [path, html] of written) {
@@ -492,10 +494,18 @@ for (const [path, html] of written) {
 			continue;
 		}
 		const target = file.startsWith('/') ? file.slice(1) : posix.join(posix.dirname(path), file);
-		if (!existsSync(join(OUT, target.endsWith('/') || target === '.' || target === '' ? join(target, 'index.html') : target))) problems.push(`${path}: ${to} leads nowhere`);
+		if (!there(target)) problems.push(`${path}: ${to} leads nowhere`);
 	}
 	const left = html.match(/\{\{?\w+[^}\n]*\}/);
 	if (left && !left[0].includes(':')) problems.push(`${path}: ${left[0]} was not filled in`);
+}
+// The game shows a picture of the guide when somebody shares its link, on every
+// server there is. What others name has to stay where it is.
+for (const name of ['tools/web/shell.html', 'docker/imprint.html', 'README.md']) {
+	for (const rest of readFileSync(join(HERE, '..', name), 'utf8').split(site.home).slice(1)) {
+		const [to] = rest.match(/^[\w./-]*/);
+		if (!there(to)) problems.push(`${name}: the guide has no ${to}`);
+	}
 }
 stop_at_problems();
 for (const note of notes) console.log('note:', note);
