@@ -21,7 +21,8 @@ runs:
       run: |
         here=http://localhost:8080
         curl -sSfI $here/ | grep -i '^cache-control: no-cache'
-        curl -sSf $here/ | grep -q 'scrapRiotTogether = true'
+        curl -sSf $here/ > page.html
+        grep -q 'scrapRiotTogether = true' page.html
         while read -r name; do
           head=$(curl -sSfI "$here/$name")
           if [[ $name != index.html ]]; then
