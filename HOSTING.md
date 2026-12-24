@@ -63,11 +63,11 @@ then there is neither.
 | `IMPRINT_ADDRESS` | postal address, lines separated by a vertical bar |
 | `IMPRINT_EMAIL` | e-mail address |
 | `IMPRINT_CONTACT` | a second way to reach you: a phone number, or the address of a contact form |
-| `IMPRINT_MORE` | anything else that has to be there, paragraphs separated by a vertical bar |
+| `IMPRINT_MORE_EN`, `IMPRINT_MORE_DE` | anything else that has to be there, in English and German |
 | `IMPRINT_PRIVACY_EN`, `IMPRINT_PRIVACY_DE` | what to add to the privacy notice, in English and German |
 
-In `.env` it looks like this. The single quotes keep Compose from looking for
-variables in the text:
+In the last four a vertical bar separates paragraphs. In `.env` it looks like
+this, and the single quotes keep Compose from looking for variables in the text:
 
     IMPRINT_NAME='Rosie Raccoon'
     IMPRINT_ADDRESS='Junkyard Lane 7|12345 Scrapton|Germany'

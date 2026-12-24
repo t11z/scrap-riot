@@ -34,7 +34,8 @@ services:
       IMPRINT_ADDRESS: ${IMPRINT_ADDRESS:-}
       IMPRINT_EMAIL: ${IMPRINT_EMAIL:-}
       IMPRINT_CONTACT: ${IMPRINT_CONTACT:-}
-      IMPRINT_MORE: ${IMPRINT_MORE:-}
+      IMPRINT_MORE_DE: ${IMPRINT_MORE_DE:-}
+      IMPRINT_MORE_EN: ${IMPRINT_MORE_EN:-}
       IMPRINT_PRIVACY_DE: ${IMPRINT_PRIVACY_DE:-}
       IMPRINT_PRIVACY_EN: ${IMPRINT_PRIVACY_EN:-}
     # It keeps nothing: no accounts, no names, no matches.

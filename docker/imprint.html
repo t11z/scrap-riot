@@ -46,7 +46,7 @@
 		{{- if hasPrefix "http" $contact}}<br>{{if $de}}Kontakt{{else}}Contact{{end}}: {{template "linked" $contact}}
 		{{- else if $contact}}<br>{{if $de}}Telefon{{else}}Phone{{end}}: <a href="tel:{{regexReplaceAll "\\(0\\)|[^0-9+]" $contact ""}}">{{html $contact}}</a>
 		{{- end}}</p>
-		{{template "paragraphs" env "IMPRINT_MORE"}}
+		{{if $de}}{{template "paragraphs" env "IMPRINT_MORE_DE"}}{{else}}{{template "paragraphs" env "IMPRINT_MORE_EN"}}{{end}}
 	</div>
 	{{- if $de}}
 	<h2 id="privacy"><span id="datenschutz">Datenschutz</span></h2>

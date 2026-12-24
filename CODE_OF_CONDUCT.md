@@ -22,8 +22,9 @@ In short:
 
 ## When something goes wrong
 
-Write to the person who runs this project. The address is in the
-[imprint of the game](https://scrap-riot.tsprock.dev/imprint). It will be treated
+Write to the person who runs this project, with the
+[contact form](https://scrap-riot.tsprock.dev/contact) or to the address in the
+[imprint](https://scrap-riot.tsprock.dev/imprint) of the game. It will be treated
 in confidence. You can also
 [report it to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
 
