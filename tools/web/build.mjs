@@ -15,7 +15,8 @@
 //                              while its contents change, so browsers have to
 //                              ask for it every time (Cache-Control: no-cache)
 //   engine.HASH.*              Godot, its program squeezed with gzip (the page
-//                              unpacks it, the server need not know)
+//                              unpacks it, the server need not know. If it
+//                              does and declares it, that is fine as well)
 //   game.HASH.pck              the game without its large textures, cut into
 //   game.FOLDER.HASH.pck       parts: see cut()
 //   pictures.HASH.js           fetches all this and packs the pictures for the
@@ -213,8 +214,9 @@ function main() {
 	for (const part of parts.filter((p) => p !== 'wasm')) {
 		put(`${engine}.${part}`, raw(`index.${part}`));
 	}
+	const program = raw('index.wasm');
 	const files = [
-		{ name: 'engine', parts: [put(`${engine}.bin`, gzipSync(raw('index.wasm'), { level: 9 }))], zipped: true },
+		{ name: 'engine', parts: [{ ...put(`${engine}.bin`, gzipSync(program, { level: 9 })), unpacked: program.length }], zipped: true },
 		{ name: 'game', parts: cut(raw('index.pck')).map(({ name, data }) => put(`game.${name}${hash(data)}.pck`, data)) },
 	];
 	const packer = readFileSync(join(ROOT, 'tools', 'web', 'pictures.js'));
