@@ -1,0 +1,72 @@
+# Tries out an image that was just built: what the web server hands out, a
+# match in a browser, a match over the line, and a name of its own. The image
+# has to be there as ghcr.io/t11z/scrap-riot:latest, which is what compose.yml
+# starts. Used by the workflow "Image" here, and by the one that builds the
+# image with sound (see "Releases" in docs/DEVELOPMENT.md).
+name: Try the image
+description: Starts the image with the one command everybody uses, and plays a match against it
+
+runs:
+  using: composite
+  steps:
+    - name: Start the game with one command
+      shell: bash
+      run: |
+        docker compose up -d --wait --wait-timeout 60
+        docker image ls ghcr.io/t11z/scrap-riot
+        docker compose exec -T scrap-riot find /srv/web -type f -printf '%P\n' > names.txt
+
+    - name: Look at what the web server hands out
+      shell: bash
+      run: |
+        here=http://localhost:8080
+        curl -sSfI $here/ | grep -i '^cache-control: no-cache'
+        curl -sSf $here/ | grep -q 'scrapRiotTogether = true'
+        while read -r name; do
+          head=$(curl -sSfI "$here/$name")
+          if [[ $name != index.html ]]; then
+            grep -qi '^cache-control: .*immutable' <<< "$head" || { echo "$name: $head"; exit 1; }
+          fi
+        done < names.txt
+        echo "all $(wc -l < names.txt) files are there"
+        [[ $(curl -s -o /dev/null -w '%{http_code}' $here/server/scrap-riot.pck) == 404 ]]
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    - name: Get into a match with a browser
+      # There is no graphics card here, so this says nothing about how fast the
+      # game runs or how it sounds. The ARM computer has no browser.
+      if: runner.arch == 'X64'
+      shell: bash
+      run: node tools/web/together.mjs --page http://localhost:8080/ --only alone --software --view 640x360 --patience 5 --limit 400 --out pictures
+
+    - uses: actions/upload-artifact@v7
+      if: failure()
+      with:
+        name: pictures-${{ runner.arch }}
+        path: pictures
+        if-no-files-found: ignore
+        retention-days: 7
+
+    - name: Play a match against it
+      # With the Godot and the tests of the stage that built it.
+      shell: bash
+      run: |
+        docker buildx build --load --quiet --target build --tag yard .
+        docker run --rm --network host yard godot --headless --path game --script res://tests/line_test.gd -- --server=ws://localhost:8080/ws 2>&1 | tee line.log
+        grep -q '^RESULT: OK' line.log
+
+    - name: Would it start under a name of its own?
+      shell: bash
+      run: |
+        docker run --rm --env SITE=game.example.org ghcr.io/t11z/scrap-riot caddy validate --config /etc/caddy/Caddyfile
+        SITE=game.example.org docker compose -f compose.yml -f compose.https.yml config --quiet
+
+    - name: What it said
+      if: always()
+      shell: bash
+      run: |
+        docker compose logs
+        time docker compose down

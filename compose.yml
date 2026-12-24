@@ -2,24 +2,28 @@
 #
 #   docker compose up -d
 #
-# The first time this builds the image, which takes a few minutes. Then the
-# game is at http://localhost:8080, and for everybody else in the same network
-# at http://ADDRESS-OF-THIS-COMPUTER:8080.
+# That is all, and this file is all it takes. Then the game is at
+# http://localhost:8080, and for everybody else in the same network at
+# http://ADDRESS-OF-THIS-COMPUTER:8080.
 #
-#   docker compose logs           what it says
-#   docker compose down           stops it
-#   docker compose up -d --build  after an update
+#   docker compose logs    what it says
+#   docker compose down    stops it
+#   docker compose pull && docker compose up -d    brings the newest release
+#   docker compose up -d --build    builds it from the source beside this file
+#                                   instead: for those who change the game. It
+#                                   has no sound then, see assets/README.md
 #
 # For a server on the internet, with a name and https, see compose.https.yml.
 #
 # What can be set, in a file .env beside this one or before the command:
-#   PORT=8080    where it is to be found
-#   ROOMS=40     how many rooms there may be at a time
-#   PEOPLE=200   how many people may be connected
+#   PORT=8080       where it is to be found
+#   ROOMS=40        how many rooms there may be at a time
+#   PEOPLE=200      how many people may be connected
+#   VERSION=latest  which release, such as 0.1.0
 services:
   scrap-riot:
+    image: ghcr.io/t11z/scrap-riot:${VERSION:-latest}
     build: .
-    image: scrap-riot
     restart: unless-stopped
     ports:
       - "${PORT:-8080}:8080"
