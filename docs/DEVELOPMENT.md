@@ -225,8 +225,10 @@ computer is. It needs a graphics card and ffmpeg.
 
 [Release Please](https://github.com/googleapis/release-please) reads the titles
 of merged pull requests and keeps one more pull request open: the next version
-with its changelog. Merging that one makes the release. It also writes the
-version into `game/project.godot`, so leave that line and `CHANGELOG.md` to it.
+with its changelog. Merging that one makes the release. Its checks wait for
+somebody to approve them, because a program opened it. They have run on `main`
+before, so you need not. Release Please also writes the version into
+`game/project.godot`, so leave that line and `CHANGELOG.md` to it.
 
 - `feat:` raises the middle number, `fix:` the last one. A `!` as in `feat!:` says
   that something no longer works as before.

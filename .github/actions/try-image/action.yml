@@ -82,7 +82,7 @@ runs:
         docker compose -p named down
         cat imprint.html
         for part in 'Erika &lt;Mustermann&gt;<br>Musterweg 1<br>12345 Musterstadt' 'href="mailto:hallo@example.org"' 'href="tel:+49123456"' \
-          '<p>Auch für <a href="https://example.org/spiel">https://example.org/spiel</a>.</p>' '<p>Der Server steht im Keller.</p><p>Da ist es kalt.</p>'; do
+          'href="https://t11z.github.io/scrap-riot/de/"' '<p>Auch für <a href="https://example.org/spiel">https://example.org/spiel</a>.</p>' '<p>Der Server steht im Keller.</p><p>Da ist es kalt.</p>'; do
           grep -qF -- "$part" imprint.html || { echo "missing: $part"; exit 1; }
         done
         ! grep -F '{{' imprint.html

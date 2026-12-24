@@ -53,6 +53,8 @@ What is easily forgotten:
   players. A test complains if you forget it.
 - Godot puts a `.uid` file beside every new script. It belongs into the commit.
 - Leave the version and `CHANGELOG.md` alone. They are written with the release.
+- Commits show everybody your e-mail address. GitHub has an anonymous one for you
+  in [your settings](https://github.com/settings/emails).
 
 ### Title of the pull request
 
